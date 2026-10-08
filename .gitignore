@@ -1,0 +1,24 @@
+# Private reference material and internal planning
+/CV_Augusto_Pugliano.pdf
+/keystone-vision-tecnica.md
+/docs/superpowers/plans/2026-09-07-keystone-plan-final.md
+
+# Local agent settings
+/.agents/
+/.codex/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+secrets/
+*.p12
+*.pfx
+*.key
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
