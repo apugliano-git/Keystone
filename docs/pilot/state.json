@@ -1,0 +1,96 @@
+{
+  "pilot": "native-coordination-2026-10-23",
+  "status": "complete_awaiting_product_sprint_approval",
+  "base_revision": "71c22f00c078ae90125356f37016663be2041a83",
+  "task": "P1",
+  "correction_round": 1,
+  "max_correction_rounds": 2,
+  "executor": {
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "context": "fresh",
+    "id": "/root/pilot_executor",
+    "started_at": "2026-10-23T22:42:20.297294+00:00",
+    "completed_at": "2026-10-23T22:43:04.134715+00:00"
+  },
+  "auditor": {
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "context": "fresh",
+    "id": "/root/pilot_auditor",
+    "started_at": "2026-10-23T22:43:27.582402+00:00",
+    "initial_completed_at": "2026-10-23T22:43:56.843483+00:00",
+    "interrupted_reaudit_at": "2026-10-24T03:24:41.884980+00:00",
+    "interrupted_reaudit_reason": "No verdict or progress returned after four bounded 60-second waits and concise scope reminder; native interrupt reported running"
+  },
+  "candidate": {
+    "manifest": "docs/pilot/evidence/final-manifest.json",
+    "path": "pilot/native",
+    "frozen": true
+  },
+  "active_writer": null,
+  "next_action": "User reviews pilot and approves scope of first product sprint; do not automatically start development",
+  "product_sprint_authorized": false,
+  "usage_before": {
+    "five_hour_used_percent": 80,
+    "weekly_used_percent": 13,
+    "attribution": "shared account, rounded; no task-cost inference"
+  },
+  "token_usage": null,
+  "preexisting_untracked": [
+    "docs/prompts/cypher-auditoria-y-remediacion.md",
+    "docs/prompts/ratchet-auditoria-y-remediacion.md"
+  ],
+  "preserved_files": {
+    "docs/prompts/cypher-auditoria-y-remediacion.md": "d1d8657c415aca42296511819bc32b673e5c9df39fdffb1220618348da1a7985",
+    "docs/prompts/ratchet-auditoria-y-remediacion.md": "7beda735053ac456d1370f8a3ae4f15caf873cc06f178cefd7f8fa6b61242ac5"
+  },
+  "open_findings": [],
+  "recovery": {
+    "resumed_at": "2026-10-24T03:19:49.987585+00:00",
+    "cause": "executor turn failed on usage limit after writing correction artifacts",
+    "checks": "round preserved at 1/2; no active worker; saved red/green and current 8-test suite verified; original audit prompts unchanged",
+    "application_restart_tested": false
+  },
+  "usage_after_resume": {
+    "five_hour_used_percent": 1,
+    "weekly_used_percent": 16,
+    "attribution": "different/reset account window; not per-task usage"
+  },
+  "replacement_auditor": {
+    "id": "/root/pilot_reaudit",
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "context": "fresh",
+    "started_at": "2026-10-24T03:25:01.521293+00:00",
+    "reason": "Replace unresponsive scoped follow-up; same role and round",
+    "completed_at": "2026-10-24T03:25:26.147893+00:00"
+  },
+  "closed_findings": [
+    "F1",
+    "F2",
+    "F3"
+  ],
+  "metrics": {
+    "initial_tests": 7,
+    "final_tests": 8,
+    "initial_audits_completed": 1,
+    "scoped_reaudits_completed": 1,
+    "scoped_reaudit_attempts_interrupted": 1,
+    "correction_rounds": 1,
+    "max_correction_rounds": 2,
+    "human_resume_messages": 1,
+    "manual_findings_transfers": 0,
+    "native_dispatches": 5,
+    "token_usage": null,
+    "model_escalations": 0
+  },
+  "completed_at": "2026-10-24T03:25:58.702863+00:00",
+  "dispatcher_built": false,
+  "usage_after_final_audit": {
+    "five_hour_used_percent": 22,
+    "weekly_used_percent": 19,
+    "primary_resets_at": 1792829968,
+    "attribution": "shared rounded account windows, not task cost"
+  }
+}

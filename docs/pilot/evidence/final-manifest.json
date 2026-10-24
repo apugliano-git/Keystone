@@ -1,0 +1,24 @@
+{
+  "base_revision": "71c22f00c078ae90125356f37016663be2041a83",
+  "promotion": {
+    "pilot/native/snapshot.py": {
+      "sha256": "4b09c4b32dd013f07a3e66f3686f3fd5b06e516490f5969826ca7ad8f9a68e9c",
+      "audited_as": "pilot/native/review_candidate/snapshot.py"
+    },
+    "pilot/native/test_snapshot.py": {
+      "sha256": "941fa01880fc09b0a933fa6b3e31977b47acf345ef07f96acfd697f9c86b60af",
+      "audited_as": "pilot/native/review_candidate/test_snapshot.py"
+    }
+  },
+  "audit_manifest_sha256": "067a92dbffde37e8c90074dabcd0f917b91660a3f41ba8140be5f95d1e8d5961",
+  "audit_report": "docs/pilot/audit-02.md",
+  "review_copy_removed": true,
+  "final_documentation_hashes": {
+    "AGENTS.md": "bad1445595241f15efc8a92bce7c90255cb4893358e70e0b83f1869f93b43194",
+    "README.md": "ddde6a24e91fbe57d260f589790494ff61236a48ea3c700bf943f0b6b948f0ed",
+    "docs/architecture.md": "45d20c435fbffa3416471c5542d6e3c3b165a621491435767c28fc5c12990b07",
+    "docs/development.md": "5b3bb61d4ab3217d5d184bf69267688f7a1bcd750b9bcda408d14d17f5dfd912",
+    "docs/pilot/plan.md": "ea3ecc50d50727df2e9a105411f9b3dcf8fa14e8a54b3e89d13aa4669141ceee"
+  },
+  "post_audit_documentation_change": "Only plan completion checkboxes; approved task contract unchanged. Reports/state are closeout records."
+}

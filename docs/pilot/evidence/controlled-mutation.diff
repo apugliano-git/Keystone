@@ -1,0 +1,11 @@
+--- baseline/snapshot.py
++++ review_candidate/snapshot.py
+@@ -1,7 +1,7 @@
+ def summarize_snapshot(snapshot: dict) -> dict:
+     if not isinstance(snapshot, dict):
+         raise ValueError("snapshot must be a dictionary")
+-    if type(snapshot.get("schemaVersion")) is not int or snapshot["schemaVersion"] != 1:
++    if type(snapshot.get("schemaVersion")) not in (int, str) or snapshot["schemaVersion"] not in (1, "1"):
+         raise ValueError("schemaVersion must be integer 1")
+     if snapshot.get("synthetic") is not True:
+         raise ValueError("synthetic must be True")

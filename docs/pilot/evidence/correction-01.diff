@@ -1,0 +1,35 @@
+--- audit-01/pilot/native/review_candidate/snapshot.py
++++ round-01/pilot/native/review_candidate/snapshot.py
+@@ -1,7 +1,7 @@
+ def summarize_snapshot(snapshot: dict) -> dict:
+     if not isinstance(snapshot, dict):
+         raise ValueError("snapshot must be a dictionary")
+-    if type(snapshot.get("schemaVersion")) not in (int, str) or snapshot["schemaVersion"] not in (1, "1"):
++    if type(snapshot.get("schemaVersion")) is not int or snapshot["schemaVersion"] != 1:
+         raise ValueError("schemaVersion must be integer 1")
+     if snapshot.get("synthetic") is not True:
+         raise ValueError("synthetic must be True")
+--- audit-01/pilot/native/review_candidate/test_snapshot.py
++++ round-01/pilot/native/review_candidate/test_snapshot.py
+@@ -38,6 +38,10 @@
+             with self.subTest(snapshot=snapshot), self.assertRaises(ValueError):
+                 summarize_snapshot(snapshot)
+ 
++    def test_rejects_string_schema_version(self):
++        with self.assertRaises(ValueError):
++            summarize_snapshot({"schemaVersion": "1", "synthetic": True, "created": 4, "rejected": 1})
++
+     def test_rejects_invalid_version_marker_and_counts(self):
+         invalid = (
+             {"schemaVersion": True, "synthetic": True, "created": 0, "rejected": 0},
+--- audit-01/docs/development.md
++++ round-01/docs/development.md
+@@ -37,7 +37,7 @@
+ 
+ Maximum two automatic correction rounds per task, including resumed sessions. Stop sooner if the same failure recurs without new evidence of progress. A round is a correction dispatch plus its re-review. Escalation needs a documented cause and does not reset counters. Unresolved important findings, product decisions, scope changes, material risks and missing permissions return to the user. Neither a positive executor report nor passing tests alone accepts a delivery.
+ 
+-On interruption: read `pilot/state.json`, the plan and reports; check actual Git/files and agent/process status before resuming. Resume the assigned worker when possible. If its identity is unavailable, create a fresh context with persisted instructions and findings without resetting rounds. Never restart completed work or repeat potentially active writes blindly. Keep an interrupted result marked unverified until checked. Back up these uncommitted files before changing machines; no automatic Git snapshot is claimed.
++On interruption: read `docs/pilot/state.json`, the plan and reports; check actual Git/files and agent/process status before resuming. Resume the assigned worker when possible. If its identity is unavailable, create a fresh context with persisted instructions and findings without resetting rounds. Never restart completed work or repeat potentially active writes blindly. Keep an interrupted result marked unverified until checked. Back up these uncommitted files before changing machines; no automatic Git snapshot is claimed.
+ 
+ Wait for completion events or bounded native waits; avoid status polling loops and repeated narration. Forward unchanged findings instead of rewriting them. Human approval remains required before the next product sprint, deployments and scope changes. No dispatcher is implemented in this stage.
+ 

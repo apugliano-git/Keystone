@@ -1,0 +1,7 @@
+{
+  "base_revision": "71c22f00c078ae90125356f37016663be2041a83",
+  "files": {
+    "pilot/native/review_candidate/snapshot.py": "04a98f5ee6859db76b7e0cd089c92d8c244ba5366b8b2fb193c03ec11423f1c9",
+    "pilot/native/review_candidate/test_snapshot.py": "eafc5d06ee07e414e2c2cc38d3a3b0cc63e0324101ec2f7bb6385a6a8b2d499b"
+  }
+}
