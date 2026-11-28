@@ -22,3 +22,8 @@ secrets/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Generated Python files
+__pycache__/
+*.py[cod]
+.venv/

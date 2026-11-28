@@ -2,7 +2,7 @@
 
 Status: standalone showcase and local synthetic lab authorized and implemented. The native-agent pilot is closed. Public hosting is not authorized.
 
-The user accepted the completed native-agent pilot and adopted its bounded procedure. Experimentation is closed. Sprint 1's no-payment scenario, existing H5 metrics with a 15-minute finalization wait budget, and small Python driver/existing Nexa runtime are conceptually approved in `sprints/001.md`. The owner subsequently authorized a standalone showcase, a real local Cypher/Ratchet lab and, on 2026-11-27, continuing its integration with the completed Nexa capabilities. Current verification and source identities are in `sprints/integration/state.json`; the older gate plan in `sprints/001-readiness.md` remains a historical checklist, not an instruction to block that authorized work. No dispatcher or additional technology is requested.
+The user accepted the completed native-agent pilot and adopted its bounded procedure. Experimentation is closed. Sprint 1's no-payment scenario, existing H5 metrics with a 15-minute finalization wait budget, and small Python driver/existing Nexa runtime are conceptually approved in `sprints/001.md`. The owner subsequently authorized a standalone showcase, a real local Cypher/Ratchet lab and, on 2026-11-27, continuing its integration with the completed Nexa capabilities. Source identities are in `sprints/integration/state.json` and the latest runtime checks are in [the portfolio verification report](sprints/portfolio-qa/report.md); the older gate plan in `sprints/001-readiness.md` remains a historical checklist, not an instruction to block that authorized work. No dispatcher or additional technology is requested.
 
 ## Product and users
 
@@ -39,7 +39,7 @@ The initial readiness gates are identity interoperability; safe reservation oper
 | Synthetic data, explicit live/recorded distinction, domain ownership and evidence | Retained. |
 | Expensive permanent coordinator and uniform broad audits | Replaced by the proportional native procedure in `development.md`. |
 
-The private `keystone-vision-tecnica.md` and `docs/superpowers/plans/2026-09-07-keystone-plan-final.md` are preserved with superseded banners. They remain ignored and must not be force-added to public Git. This file is the portable source of current decisions, without private employment material.
+This file records the current product decisions. Keep private planning material outside the public Git tree.
 
 ## Next product planning, not execution
 

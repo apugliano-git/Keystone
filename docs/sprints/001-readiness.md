@@ -2,37 +2,12 @@
 
 Status: HISTORICAL READINESS CHECKLIST. Later local showcase/lab authorization and current integration work are recorded in `integration/state.json`. The user approved the Sprint 1 concept and authorized the specific follow-ups below. The remaining work orders are criteria, not authorization to execute them.
 
-## Coordination checkpoint — 2026-11-06
+## Historical checkpoint
 
-Keystone's current chat coordinates readiness. The pilot closure is already committed locally as `02489873dc6ad111671dfa3f87c997abc9f2e539`. Both follow-ups were accepted by Codex and observed in progress:
-
-| Gate | Existing chat and thread ID | Authorized scope and last confirmed evidence |
-| --- | --- | --- |
-| G1 | Audita y corrige Ratchet — `01a120a5-a0d6-71e0-8637-3e6e661c22ec` | Recover or reconstruct the proposed Mockito outbox test-fixture fix, reproduce the issue, and revalidate the regression and reservation suite in isolation. Only the affected test may change. Prior result: PARTIAL, 60/61; the local reservation scenario and broker-outage recovery passed. The old `/tmp` evidence was not found from Keystone. |
-| G3 | Inspect Nexa streaming metrics — `01a0ea6e-817b-70b2-a4da-8cd926e47fc9` | Verify H4/H5 with disposable synthetic Spark/Delta fixtures: persisted starting boundary, event-time finalization, committed resource/window projection and explicit incomplete results. No repository code or configuration changes and no H6 work. |
-
-Sprint 1 execution, commits, pushes and deployments were not authorized. Dispatch did not confirm a model or reasoning-effort override.
-
-### Results and next checks
-
-**Scope clarification.** The owner is continuing Nexa separately. Do not wait for Nexa's roadmap or for Ratchet's broader audit to plan an initial showcase. The owner wants Keystone to start by showing capabilities already available in the projects; prepare a separate showcase proposal using evidence from each project, without implying a full integration or changing the approved Sprint 1 gates. The isolated H4 and H5 streaming suites both exited 0; this is supporting evidence, not a G3 closure or a prerequisite for the standalone showcase. The owner subsequently authorized the standalone local showcase only. The first Ratchet case is in `showcase/dist/`; serve that directory on loopback as described in the README. The integrated sprint and publication remain separate decisions.
-
-**Resume checkpoint — 2026-11-06 04:59 UTC.** H4 Delta streaming finished with exit 0 and `NEXA_SILVER_INGEST_STREAM_TESTS_OK`. H5 reached its final listed test, but no exit or success marker was available yet. Check `/tmp/keystone-g3.2JBCbI/offline-status` and `window_metrics-offline.log` first. Do not rerun H4. If H5 passes, proceed with the remaining isolated G3 scenario and committed read; if it fails, investigate only the failing case. Continue authorized work without asking the user for routine confirmation. Save short checkpoints here after each decisive result and before handoffs: verdict, evidence reference, pending check and next action. Ask only when an actual decision or authorization outside the current scope is needed.
-
-- **G1: PARTIAL.** The Mockito fixture fix passed its targeted regression, reservation (61/61), full reactor (90/90), and independent review. Ratchet HEAD: `cb83df26c48c3c155bde620e7a84914abeb60646`; corrected candidate manifest SHA-256: `7ceee28659d2dab9e67c182235850d1da12aa673fa916e6812a76a2de9064175`. Runtime source was unchanged. [Sanitized Ratchet report](</home/augep/.codex/visualizations/2026/10/09/01a120a5-a0d6-71e0-8637-3e6e661c22ec/ratchet-g1-20261106-yr71253n/G1-report.md>).
-- **G4a: historical PASS.** The original Ratchet/Cypher HTTP and broker-outage run was not repeated; its raw artifacts are unavailable. Retain the reported result with its original source identity. Capture a fresh isolated run rather than repeating the full reactor. The basic HTTP sequence can also supply G4b's target events when the other gates are ready; broker-outage recovery remains a separate assertion.
-- **G3: open.** Nexa `f7f74b85bebcabf7e45cd0dd5b9e1dc1dcac6ce8`: Compose validation, 14 H4 validation cases and 2 H5 aggregation cases passed. The assigned chat could not run Delta streaming without the pinned runtime. Keystone prepared disposable Delta 3.3.0 dependencies and started the two pending streaming suites offline, with Nexa mounted read-only. Reconcile results in `/tmp/keystone-g3.2JBCbI/offline-status` and the corresponding logs before retrying. The synthetic auxiliary-resource close and committed projection still require direct evidence.
-- **G2/G4b: not run.** Proposed G2 topology: one disposable Redpanda broker on a dedicated Docker network, container alias `redpanda:29092`, and a free loopback host port advertised to Java. Use distinct listener names, unique topic/run ID and both host and Spark Kafka round trips. Preserve existing brokers and networks. Reuse the accepted topology for the later cross-project smoke run.
-
-## Immediate order and ownership
-
-1. Keystone pilot closure is complete in the local commit above. No push was included. This Git decision is independent of dependency testing.
-2. In Ratchet's own chat, authorize G1 with Sol medium as coordinator; use Sol high only for confirmed security/concurrency fixes requiring it. Preserve all local work. Do not start a fresh general audit or treat old passing counts as current.
-3. In Nexa's own chat, authorize G3 verification with Sol medium. It can proceed independently of G1 using isolated synthetic Delta fixtures. No new metric engine, watermark policy or source change is pre-authorized.
-4. After the Ratchet baseline and proposed topology are identified, authorize G2 in Ratchet's project for an isolated network test. Nexa configuration is a read-only input; any necessary source change there requires its own approval. Sol medium should suffice for this bounded integration check.
-5. Close G4a (real Cypher token → Ratchet) with G1, and G4b (real Ratchet → broker → Nexa → final metrics) after G2/G3. Use existing HTTP/CLI and Spark facilities with manual documented commands, not a new Keystone driver. Return evidence to Keystone and request explicit Sprint 1 execution approval.
-
-No permanent agents are needed. Each approved project task can use the adopted executor/auditor procedure with proportional independent review and at most two correction rounds. Keystone does not message other chats or alter their repositories without specific authorization. Respect each repository's instructions; Nexa's learning and review rules remain in force.
+- **G1: partial.** Ratchet's corrected Mockito fixture passed the targeted regression, the reservation suite (61 tests), the full reactor (90 tests), and independent review. Base revision: `cb83df26c48c3c155bde620e7a84914abeb60646`. This checkpoint did not repeat the broker-outage scenario.
+- **G3: partial.** Nexa's isolated H4 and H5 Delta streaming suites passed. End-to-end committed Gold was still open at this checkpoint.
+- **G4a: historically reported.** The original HTTP and broker-outage run was reported as passing. Raw artifacts are unavailable.
+- **G2/G4b: pending at this checkpoint.** See the [integration report](integration/report.md) and [portfolio verification](portfolio-qa/report.md) for later results.
 
 ## G1 — Ratchet scenario baseline
 
@@ -93,4 +68,4 @@ The owner must authorize the exact task/environment in each project, decide any 
 
 Before accepting a gate, Keystone records: gate ID; PASS/FAIL/BLOCKED; responsible project; exact revision and dirty-tree/configuration identity; actual commands and fresh results; artifact locations/hashes; contract/schema/statuses; limits/open findings; independent review; and the next action. Do not report merely "ready" or paste a full chat history. A reviewed short report with those references is sufficient; automatic transfer requires explicit authorization to message the project chat.
 
-When all four gates are PASS, update the Sprint 1 readiness status and present the collected evidence to the user. It does not auto-start implementation. See the coordination checkpoint above for the latest recorded gate status.
+When all four gates are PASS, update the Sprint 1 readiness status and present the collected evidence to the user. It does not auto-start implementation. See the historical checkpoint above for the latest recorded gate status.
