@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-27",
+  "nexa_boundary_persisted": true,
+  "startup_http_statuses": [
+    200,
+    409,
+    403,
+    200
+  ],
+  "subsequent_target_requests": [
+    {
+      "actor": "A",
+      "operation": "reserve",
+      "service": "Ratchet",
+      "status": 200
+    },
+    {
+      "actor": "B",
+      "operation": "reserve",
+      "service": "Cypher",
+      "status": 429
+    }
+  ],
+  "verdict": "BLOCKED",
+  "gold_finalization_verified": false
+}

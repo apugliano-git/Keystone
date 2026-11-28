@@ -2,9 +2,19 @@
 
 An interactive engineering portfolio connecting authentication, concurrent reservations, and streaming data analytics through controlled, reproducible scenarios.
 
-**Status: approved direction; product implementation not started.** This repository does not yet contain a runnable Keystone application or a public live demo. The synthetic native-agent pilot is a development-process experiment, not an implemented product feature. See the [approved architecture](docs/architecture.md) and [development procedure](docs/development.md).
+**Status: standalone local showcase started; no public deployment.** The recorded Ratchet case and live local Cypher/Ratchet/Nexa lab are available. The synthetic native-agent pilot is a development-process experiment, not an implemented product feature. See the [approved architecture](docs/architecture.md) and [development procedure](docs/development.md).
 
-The [native coordination pilot](docs/pilot/report.md) is completed and accepted. Sprint 1 is conceptually approved, but implementation is blocked on dependency readiness and separate execution approval.
+The [native coordination pilot](docs/pilot/report.md) is completed and accepted. The local integration has [verified functional evidence](docs/sprints/integration/report.md); uninterrupted 15-minute timing and browser acceptance remain open.
+
+## Local showcase
+
+Open [the standalone portfolio home](showcase/dist/home.html) in a browser to review the first case without a server. For an HTTP preview, run this from the repository root:
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory showcase/dist
+```
+
+Open [the local preview](http://127.0.0.1:8765/home.html). The recorded showcase serves only static files. To send real requests to disposable Cypher and Ratchet instances, see the [local reservation lab](docs/local-live-demo.md). See the [frontend design guidelines](docs/design-guidelines.md).
 
 ## The idea
 
@@ -20,7 +30,7 @@ The project brings together three independent systems:
 | [Ratchet](https://github.com/apugliano-git/Ratchet-Payments-Engine) | Concurrent reservations, expiration, and payment-event processing | Execute reservation scenarios and expose their operational outcomes. |
 | [Nexa](https://github.com/apugliano-git/Nexa-data-engineering-pipeline) | Streaming data processing and data quality | Process scenario events through Bronze, Silver, and Gold, supplying traceable analytical results. |
 
-Each dependency must meet the contracts required by the selected scenario before integration starts. This does not require completing every future milestone. Each linked repository remains the source of truth for its current implementation; the analytical serving contract still needs agreement.
+Each dependency must meet the contracts required by the selected scenario before integration starts. This does not require completing every future milestone. Each linked repository remains the source of truth for its current implementation; the local lab reads the existing Nexa Gold report without adding a public analytics API.
 
 ## Planned experience
 

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live reservations · Keystone</title>
+<link rel="stylesheet" href="style.css">
+<script src="live.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap"><a class="brand" href="home.html"><span class="mark" aria-hidden="true">K</span> Keystone</a><span>ENGINEERING PORTFOLIO</span><a href="index.html">Recorded trace ↗</a></header>
+<main class="wrap" id="main">
+<section class="intro" aria-labelledby="title">
+  <div><p class="eyebrow">LOCAL LAB <span class="rule"></span> CYPHER / RATCHET</p><h1 id="title">Try a reservation<span>.</span></h1><p class="lede">Two synthetic users share a resource with one unit. Choose a user and send a request. Cypher authenticates the user and Ratchet decides the outcome.</p></div>
+  <aside class="record"><p class="eyebrow">A FOUR-STEP EXPERIMENT</p><p>Reserve as A, reserve as B, release as B, then release as A.</p></aside>
+</section>
+<section class="case" aria-labelledby="console-title">
+  <header class="section-head"><div><p class="eyebrow">01 / OPERATOR CONSOLE</p><h2 id="console-title">Reservation lab</h2></div><p>Synthetic data · one unit per resource</p></header>
+  <div class="workspace">
+    <form id="controls" class="lab-controls">
+      <label for="actor">Act as</label>
+      <select id="actor"><option value="A">User A</option><option value="B">User B</option></select>
+      <div class="steps">
+        <button type="button" data-action="reserve" disabled><span class="index">01</span><span>Reserve a unit</span><span class="outcome">↗</span></button>
+        <button type="button" data-action="release" disabled><span class="index">02</span><span>Release the current hold</span><span class="outcome">↗</span></button>
+        <button type="button" data-action="reset" disabled><span class="index">03</span><span>Prepare a fresh resource</span><span class="outcome">↗</span></button>
+      </div>
+    </form>
+    <article class="result" aria-labelledby="response-title">
+      <div class="result-top"><span>SESSION TRACE</span></div>
+      <h3 id="response-title">Service responses</h3>
+      <p id="lab-status" role="status">Open this page through the local lab server to send requests.</p>
+      <ol id="lab-history" class="lab-history" reversed aria-label="Responses, newest first"></ol>
+    </article>
+  </div>
+</section>
+<section class="case" aria-labelledby="metrics-title">
+<header class="section-head"><div><p class="eyebrow">02 / NEXA PIPELINE</p><h2 id="metrics-title">From events to metrics</h2></div><button type="button" id="refresh-metrics">Refresh pipeline</button></header>
+<p>Reads real broker events through Bronze, Silver and committed Gold windows. Normal event-time finalization can take 5–15 minutes. While this page is open, auxiliary reservations advance real event time on a separate resource for up to 15 minutes. They are excluded from these target totals.</p>
+<p id="metrics-status" role="status">Pipeline has not been checked yet.</p>
+<pre id="metrics-result" class="metrics-output" aria-label="Nexa committed metrics"></pre>
+</section>
+</main>
+</body>
+</html>

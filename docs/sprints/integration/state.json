@@ -1,0 +1,84 @@
+{
+  "status": "functional_integration_verified_timing_inconclusive",
+  "date": "2026-11-27",
+  "scope": "Local synthetic Cypher/Ratchet/Nexa lab; no public deployment or sibling edits",
+  "nexa_head": "8f3525bfd53198b76548b9cb5d4cb5d4fc741e6d",
+  "nexa_dirty": true,
+  "nexa_sha256": {
+    "streaming/bronze_ingest.py": "ea90e5bc5946b0cd1c4da68416594cdd55282e3862e0b1c4a56dd17ccf178392",
+    "streaming/gold_report.py": "97f4320a327ac996d54497f5930d5ef5855c93d77be941465458a38d34608c33",
+    "streaming/silver_aggregate.py": "1d016b414a91b22acbe6faa1dd9f9a7412cff44af543f1828354ea7afca460c6",
+    "streaming/silver_ingest.py": "3b06fb8561a82ef9f1e15648d83913f8cb0020d65a13628adf36a139b647eb59",
+    "streaming/smoke_test.py": "30d82a332568b69df9070cd228706d390e5deb1b8db70131c5b2a7774b461c99",
+    "streaming/test_bronze_ingest.py": "74dc28e1ebd344de5b4393fc6470c83e34afbf896744d1dafe43b5a6ac0531a2",
+    "streaming/test_compose.py": "452d2fe94b84e4c2c78294bcde392e7e58ac5c56ab444c8f697a4359d4e9c5f0",
+    "streaming/test_gold_report.py": "9d2405057a22a5bd00fd892f733fed6754aed72aa49f4bb923e3a7e788365ef7",
+    "streaming/test_pipeline.py": "3417fa1228249f2bab44c312f2c2ae69409fddb89d8b931c8924d72f26a591f2",
+    "streaming/test_pipeline_load.py": "287a4dd2014145d52ca7df3a51f65ef1100d6d81c8c6d670f79e5f6a54fd290f",
+    "streaming/test_ratchet_pipeline.py": "b00f78c22d84cd474a94a889457fa6983c386514447085ba6378014380938d0a",
+    "streaming/test_silver_aggregate.py": "36a002226bb53f8f1ee6bec93d4630ac7fd05c4bebe7b62ecade54cfe66f2d67",
+    "streaming/test_silver_ingest.py": "cd6b25383cadcb159b68d2755ef0f443f851978950cd49bf41b1cc0b0eae082e",
+    "streaming/test_silver_ingest_stream.py": "87b8d07e233e8eb63230ce3425d695cb0a9ac4ad3c429169cfe303597653f9a6",
+    "streaming/test_silver_stream.py": "5d4483998c3c28ccf1a8508e629e8fe8146948b2766cb88a07b9b244d64f40d5",
+    "streaming/test_window_metrics.py": "192ad2d9c1e60e993e6744afafb6ff09c25599a13214c4ee7e9502add6197546",
+    "streaming/test_window_metrics_stream.py": "d0bc9da76a71cd0276e67023c76999224362fec19502619d672c8ef3838e8596",
+    "streaming/window_metrics.py": "ae66df0b0979291b39196d4bd5c8fd721d6549de1d68d2c387fcccb780ae4984"
+  },
+  "candidate_sha256": {
+    "showcase/live.py": "1836cdadf160c093d51cd6810e42fb3e7fac259d1c1b46d41ff2858506f68d36",
+    "showcase/metrics.py": "5c8ae04ebb71ce1d4aeab47709e440d937f60b315786f88fdff5df25a9c20e58",
+    "showcase/nexa_bridge.py": "3e87e1cf603b1816fa396239114b4cc0d4d54add70346060fd87bb49d05a2331",
+    "showcase/dist/live.js": "88a91bb8ca4494644d45598dd37af882932350b9a76daa5952e9d83915281366",
+    "showcase/dist/live.html": "dea8c2509768205c000e0aec67e05b5eee7772ee5ef9585d708f161adcc1c569"
+  },
+  "audit": {
+    "model_requested": "gpt-6.1-sol",
+    "effort_requested": "medium",
+    "context": "fresh",
+    "correction_round": 2,
+    "maximum_rounds": 2,
+    "verdict": "PASS scoped closure; runtime not audited"
+  },
+  "next_action": "Commit/push authorized by owner. Next acceptance: uninterrupted 15-minute timing and browser interaction/accessibility checks. No public deployment authorized. Launcher status must be rechecked on resume.",
+  "runtime_finding": "First target reserve returned 200; next operation returned Cypher 429. Repeated login per operation exceeds default five logins per five minutes. No end-to-end PASS.",
+  "proposal": "Historical proposed patch was applied with explicit user approval; final implementation adds dual-clock expiry and is independently reviewed.",
+  "token_followup": {
+    "authorization": "User: claro que si",
+    "tests": 13,
+    "status": "PASS independent scoped review including dual-clock expiry; 13 regression tests passed",
+    "correction_round": 1
+  },
+  "runtime_current": {
+    "http_sequence": [
+      200,
+      409,
+      403,
+      200
+    ],
+    "bronze_records": 3,
+    "silver_accepted_events": 3,
+    "gold": {
+      "created_count": 1,
+      "rejected_count": 1,
+      "released_count": 1,
+      "confirmed_count": 0,
+      "expired_count": 0,
+      "attempt_count": 2
+    },
+    "evidence": "evidence/committed-gold.json",
+    "functional_verdict": "PASS for observed data",
+    "15_minute_verdict": "NOT VERIFIED: interrupted runner and large wall-clock advance; do not infer timing"
+  },
+  "final_launcher": {
+    "session": 8514,
+    "url": "http://127.0.0.1:8766/live.html",
+    "startup_http": [
+      200,
+      409,
+      403,
+      200
+    ],
+    "resource": "fresh",
+    "nexa_boundary_ready": true
+  }
+}

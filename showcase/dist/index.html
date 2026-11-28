@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Keystone engineering portfolio: an annotated reservation trace from Ratchet.">
+<title>The last unit · Keystone</title>
+<link rel="stylesheet" href="style.css">
+<script src="trace.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap"><a class="brand" href="home.html" aria-label="Keystone home"><span class="mark" aria-hidden="true">K</span> Keystone</a><span>ENGINEERING PORTFOLIO</span><a href="#evidence">Evidence <span aria-hidden="true">↘</span></a></header>
+<main id="main" class="wrap">
+<section class="intro" aria-labelledby="title">
+  <div><p class="eyebrow"><span>CASE 01</span><span class="rule"></span> RATCHET / RESERVATIONS</p><h1 id="title">The last unit<span>.</span></h1><p class="lede">Two users. One available unit. A recorded walkthrough of how Ratchet handles capacity, ownership, and event delivery.</p></div>
+  <aside class="record"><p class="eyebrow"><span class="dot"></span> RECORDED CASE</p><p>Synthetic users and inventory.<br>No live requests from this page.</p><p class="mono">RUN REPORTED · 24 OCT 2026</p></aside>
+</section>
+<section class="case" aria-labelledby="trace-title">
+  <header class="section-head"><div><p class="eyebrow">01 / WALKTHROUGH</p><h2 id="trace-title">Reservation trace</h2></div><p>Select a step to inspect the response.</p></header>
+  <div class="workspace">
+    <nav class="steps" aria-label="Reservation steps">
+      <button type="button" aria-controls="result" aria-pressed="true" data-step="0"><span class="index">01</span><span><strong>A reserves the unit</strong><small>POST · Create hold</small></span><span class="outcome good">200</span></button>
+      <button type="button" aria-controls="result" aria-pressed="false" data-step="1"><span class="index">02</span><span><strong>B tries to reserve</strong><small>POST · Create hold</small></span><span class="outcome warn">409</span></button>
+      <button type="button" aria-controls="result" aria-pressed="false" data-step="2"><span class="index">03</span><span><strong>B tries to release A’s hold</strong><small>Release hold</small></span><span class="outcome warn">403</span></button>
+      <button type="button" aria-controls="result" aria-pressed="false" data-step="3"><span class="index">04</span><span><strong>A releases the hold</strong><small>Release hold</small></span><span class="outcome good">200</span></button>
+    </nav>
+    <noscript><p>Interactive inspection requires JavaScript. The step list and evidence remain readable.</p></noscript>
+    <article class="result" id="result" aria-live="polite" aria-atomic="true">
+      <div class="result-top"><span id="step-number">STEP 01 / 04</span><span id="status" class="good">HTTP 200</span></div>
+      <h3 id="step-title">Hold created</h3>
+      <p id="description">A takes the only available unit. Ratchet accepts the hold and records the creation event.</p>
+      <dl><div><dt>Available units</dt><dd id="stock">1 → 0</dd></div><div><dt>Reported event</dt><dd id="event">RESERVATION_HOLD_CREATED</dd></div></dl>
+    </article>
+  </div>
+</section>
+<section id="evidence" class="evidence" aria-labelledby="evidence-title">
+  <div><p class="eyebrow">02 / PROVENANCE</p><h2 id="evidence-title">What was observed</h2></div>
+  <div class="evidence-copy">
+    <p>The October 24 run reported that the three reservation events survived a broker outage and a service restart, then published with stable IDs. The original raw run artifacts are unavailable.</p>
+    <p>On November 6, Ratchet’s corrected test suite passed <strong>90 tests</strong>. The patch changed a test fixture; the runtime source was unchanged. That run did not repeat the October HTTP scenario.</p>
+    <p class="mono">RATCHET BASE REVISION · <code>cb83df26</code> + IDENTIFIED LOCAL SOURCE</p>
+    <a href="https://github.com/apugliano-git/Ratchet-Payments-Engine">View Ratchet source <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+</main>
+<footer class="mast wrap"><span class="brand">Keystone</span><span>CASE 01 · RATCHET</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>

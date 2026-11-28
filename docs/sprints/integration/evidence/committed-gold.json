@@ -1,0 +1,50 @@
+{
+  "resource_id": "81270985-0b04-4c7b-996d-38dc022775ef",
+  "observed_at": "2026-11-28T01:43:35.495906+00:00",
+  "bronze_records": 3,
+  "accepted_events": [
+    {
+      "eventId": "03b99b7f-8c78-4249-846e-86abce5c082b",
+      "eventType": "RESERVATION_RELEASED",
+      "topic": "reservation.events.v1",
+      "partition": 0,
+      "offset": 5
+    },
+    {
+      "eventId": "86d27b1e-6e39-4848-a381-ce564a28d238",
+      "eventType": "RESERVATION_REJECTED",
+      "topic": "reservation.events.v1",
+      "partition": 0,
+      "offset": 4
+    },
+    {
+      "eventId": "39bf918e-4b9b-4dee-8382-8530247ed8b2",
+      "eventType": "RESERVATION_HOLD_CREATED",
+      "topic": "reservation.events.v1",
+      "partition": 0,
+      "offset": 3
+    }
+  ],
+  "rows": [
+    {
+      "window_start": "2026-11-27 14:20:00",
+      "window_end": "2026-11-27 14:25:00",
+      "resource_id": "81270985-0b04-4c7b-996d-38dc022775ef",
+      "created_count": 1,
+      "confirmed_count": 0,
+      "released_count": 1,
+      "expired_count": 0,
+      "rejected_count": 1,
+      "attempt_count": 2,
+      "approx_distinct_holders": 2,
+      "rule_id": "availability_pressure_v1",
+      "min_attempts": 20,
+      "min_rejection_rate": 0.5,
+      "rejection_rate": 0.5,
+      "availability_pressure": false
+    }
+  ],
+  "table_version": 11,
+  "table_commit_time": "2026-11-28 01:43:26.581000",
+  "starting_version": 1
+}

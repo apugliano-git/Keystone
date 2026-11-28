@@ -1,0 +1,23 @@
+[
+  {
+    "service": "Ratchet",
+    "status": 200,
+    "actor": "A"
+  },
+  {
+    "service": "Ratchet",
+    "status": 409,
+    "actor": "B",
+    "code": "INSUFFICIENT_AVAILABILITY"
+  },
+  {
+    "service": "Ratchet",
+    "status": 403,
+    "actor": "B"
+  },
+  {
+    "service": "Ratchet",
+    "status": 200,
+    "actor": "A"
+  }
+]

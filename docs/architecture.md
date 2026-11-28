@@ -1,8 +1,8 @@
 # Approved direction — 2026-10-23
 
-Status: product direction approved; no product sprint authorized. The native-agent pilot is an experiment, not a Keystone feature or integration.
+Status: standalone showcase and local synthetic lab authorized and implemented. The native-agent pilot is closed. Public hosting is not authorized.
 
-The user accepted the completed native-agent pilot and adopted its bounded procedure. Experimentation is closed. Sprint 1's no-payment scenario, existing H5 metrics with a 15-minute finalization wait budget, and small Python driver/existing Nexa runtime are conceptually approved in `sprints/001.md`. Implementation remains blocked on dependency gates G1–G4 and a separate execution authorization; see `sprints/001-readiness.md`. No dispatcher or additional technology is requested.
+The user accepted the completed native-agent pilot and adopted its bounded procedure. Experimentation is closed. Sprint 1's no-payment scenario, existing H5 metrics with a 15-minute finalization wait budget, and small Python driver/existing Nexa runtime are conceptually approved in `sprints/001.md`. The owner subsequently authorized a standalone showcase, a real local Cypher/Ratchet lab and, on 2026-11-27, continuing its integration with the completed Nexa capabilities. Current verification and source identities are in `sprints/integration/state.json`; the older gate plan in `sprints/001-readiness.md` remains a historical checklist, not an instruction to block that authorized work. No dispatcher or additional technology is requested.
 
 ## Product and users
 
