@@ -11,6 +11,8 @@ def summarize_metrics(snapshot, resource, expected=None):
         return {"state": "stale", "message": "Nexa has not refreshed this snapshot recently."}
     events = snapshot["accepted_events"]
     rows = snapshot["rows"]
+    if not events and not rows and snapshot["bronze_records"] == 0 and not any((expected or {}).values()):
+        return {"state": "empty", "message": "Nexa observed this resource with no events or windows yet."}
     totals = {}
     for field in ("created_count", "rejected_count", "released_count", "confirmed_count", "expired_count", "attempt_count"):
         counts = [row[field] for row in rows]

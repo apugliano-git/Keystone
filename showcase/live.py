@@ -153,12 +153,15 @@ class Lab:
     def operate(self, action, actor):
         if action == "reset":
             self.reset()
-            return {"ready": True, "message": "A fresh resource with one unit is ready."}
+            return {"ready": True, "resource_id": self.resource, "message": "A fresh resource with one unit is ready. Previous resources are no longer observed."}
         if self.uncertain:
             return {"uncertain": True, "message": "The last outcome is unknown. Prepare a fresh resource."}
         if action == "release" and self.hold is None:
             return {"message": "No hold to release. Reserve a unit first."}
-        status, data = self.authenticate(actor)
+        try:
+            status, data = self.authenticate(actor)
+        except (OSError, ValueError, TypeError, KeyError, http.client.HTTPException):
+            return {"service": "Cypher", "message": "Authentication unavailable. No reservation request was sent; try again after recovery."}
         if status != 200:
             return {"service": "Cypher", "status": status, "message": "Authentication did not succeed."}
         headers = {"Authorization": "Bearer " + data["access_token"]}
@@ -167,6 +170,8 @@ class Lab:
                 status, data = request(self.ratchet, "/holds",
                                        {"resourceId": self.resource, "ttlMinutes": 15}, headers)
                 if status == 200:
+                    if not isinstance(data, dict) or not isinstance(data.get("holdId"), str):
+                        raise ValueError("Invalid hold identifier")
                     self.hold = str(UUID(data["holdId"]))
             else:
                 status, data = request(self.ratchet, f"/holds/{self.hold}/release", {}, headers)
@@ -186,8 +191,14 @@ class Lab:
         elif status == 409 and data.get("code") == "INSUFFICIENT_AVAILABILITY":
             self.expected["rejected_count"] += 1
             self.expected["attempt_count"] += 1
-        self.started_at = time.monotonic()
         result = {"service": "Ratchet", "status": status, "actor": actor}
+        if status == 403 and action == "release":
+            result["message"] = "Ratchet denied release. Only the owner can release this hold."
+        if status == 409 and data.get("code") == "INSUFFICIENT_AVAILABILITY":
+            result["message"] = "Ratchet protected capacity. The requested unit was unavailable."
+        if status == 401:
+            self.tokens.pop(actor, None)
+            result["message"] = "Authentication was rejected. The next explicit action will sign in again; no retry was sent."
         if isinstance(data.get("code"), str) and data["code"] in {"INSUFFICIENT_AVAILABILITY", "CONTENTION_EXHAUSTED", "INVALID_HOLD_STATE"}:
             result["code"] = data["code"]
         if status >= 500:
@@ -203,14 +214,18 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=HERE / "dist", **kwargs)
 
     def do_GET(self):
-        if self.path == "/lab/metrics":
+        if self.path in ("/lab/metrics", "/lab/state"):
             if (self.headers.get("Host") != f"{HOST}:{self.server.server_port}"
                     or self.headers.get("X-Keystone-Read") != "1"):
                 self.send_error(403)
                 return
+            if self.path == "/lab/state":
+                self.json_response({"live": True, "resource_id": self.lab.resource,
+                                    "uncertain": self.lab.uncertain})
+                return
             try:
                 result = self.lab.metrics()
-            except (OSError, ValueError, KeyError, RuntimeError, http.client.HTTPException):
+            except (OSError, ValueError, TypeError, KeyError, RuntimeError, http.client.HTTPException):
                 result = {"state": "error", "message": "The pipeline could not be read. No result was invented."}
             self.json_response(result)
         else:

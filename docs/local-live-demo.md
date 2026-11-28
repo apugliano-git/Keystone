@@ -11,6 +11,8 @@ The recorded Ratchet case stays available as a standalone page. The local lab gi
 
 The launcher requires Java 21 with keytool, Python 3, Docker, and local images
 `postgres:16`, `redis:7`, and `docker.redpanda.com/redpandadata/redpanda:v24.2.7`.
+A clean checkout of Keystone is sufficient for the static portfolio. The full lab also requires the reviewed upstream artifacts. Ratchet revision cb83df26 lacks the local reservation migration, and the tested Nexa checkout has local changes. The public repositories alone cannot reproduce this exact integration. See [the source identities](sprints/integration/state.json).
+
 Use executable Spring Boot JARs from the reviewed Cypher and Ratchet sources and
 the matching Ratchet reservation migration. It never pulls Docker images.
 
@@ -22,7 +24,7 @@ python3 -B showcase/live.py \
   --migration /path/to/ratchet/infra/migrations/reservation.sql
 ```
 
-Open the printed URL on the same machine. The launcher verifies the real four-step
+Open the printed /live.html URL on the same machine. The launcher verifies the real four-step
 flow before serving the controls on a fresh resource. Press Ctrl+C to stop the
 owned services and containers. Use `--check` for the backend smoke alone. JAR
 hashes and HTTP outcomes are printed without tokens. Do not use existing service
@@ -71,3 +73,5 @@ it does not prove there are no later events in flight.
 Candidate and upstream source hashes, audit state and verification references are
 kept under `docs/sprints/integration/`. The November 6 checks above are historical,
 not verification of this integration.
+
+The [portfolio verification](sprints/portfolio-qa/report.md) records the subsequent browser, recovery, redelivery and uninterrupted finalization checks.

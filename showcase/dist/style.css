@@ -7,3 +7,5 @@
 .lab-controls label{display:block;margin-bottom:.4rem}.lab-controls select{min-height:44px;margin-bottom:1rem;padding:.3rem .8rem;background:var(--surface);color:var(--text);border:1px solid var(--line);font:inherit}.lab-controls button:disabled{opacity:.55;cursor:not-allowed}.lab-history{padding-left:1.35rem;color:var(--muted);overflow-wrap:anywhere}.lab-history li{padding:.4rem 0;border-bottom:1px solid var(--line)}
 
 .metrics-output{max-height:28rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:.8rem/1.6 var(--mono);background:var(--surface);padding:1rem}#refresh-metrics{min-height:44px;background:var(--surface);color:var(--accent);border:1px solid var(--line);padding:.5rem 1rem;font:inherit;cursor:pointer}
+
+video{width:100%;height:auto;margin-top:.75rem}.evidence-copy h3{margin-block:1.5rem .5rem}.lab-controls{min-width:0;overflow-wrap:anywhere}

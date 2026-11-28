@@ -9,7 +9,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap"><a class="brand" href="home.html"><span class="mark" aria-hidden="true">K</span> Keystone</a><span>ENGINEERING PORTFOLIO</span><a href="index.html">Recorded trace ↗</a></header>
+<header class="mast wrap"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">K</span> Keystone</a><span>ENGINEERING PORTFOLIO</span><a href="trace.html">Recorded trace ↗</a></header>
 <main class="wrap" id="main">
 <section class="intro" aria-labelledby="title">
   <div><p class="eyebrow">LOCAL LAB <span class="rule"></span> CYPHER / RATCHET</p><h1 id="title">Try a reservation<span>.</span></h1><p class="lede">Two synthetic users share a resource with one unit. Choose a user and send a request. Cypher authenticates the user and Ratchet decides the outcome.</p></div>
@@ -19,7 +19,7 @@
   <header class="section-head"><div><p class="eyebrow">01 / OPERATOR CONSOLE</p><h2 id="console-title">Reservation lab</h2></div><p>Synthetic data · one unit per resource</p></header>
   <div class="workspace">
     <form id="controls" class="lab-controls">
-      <label for="actor">Act as</label>
+      <p>Current resource · <code id="resource-id">Waiting for local lab</code></p><label for="actor">Act as</label>
       <select id="actor"><option value="A">User A</option><option value="B">User B</option></select>
       <div class="steps">
         <button type="button" data-action="reserve" disabled><span class="index">01</span><span>Reserve a unit</span><span class="outcome">↗</span></button>

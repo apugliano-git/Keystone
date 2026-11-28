@@ -20,6 +20,11 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(result["state"], "finalized")
         self.assertEqual(result["totals"]["attempt_count"], 2)
 
+    def test_observed_empty_resource_differs_from_a_missing_snapshot(self):
+        snapshot = dict(self.snapshot(), accepted_events=[], rows=[], bronze_records=0)
+        self.assertEqual(summarize_metrics(snapshot, "target")["state"], "empty")
+        self.assertEqual(summarize_metrics(snapshot, "target", {"created_count": 1})["state"], "pending")
+
     def test_partial_windows_do_not_pass(self):
         data = self.snapshot()
         data["rows"][0]["released_count"] = 0

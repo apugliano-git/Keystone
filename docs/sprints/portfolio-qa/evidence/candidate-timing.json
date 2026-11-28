@@ -1,0 +1,390 @@
+{
+  "start_utc": "2026-11-28T02:12:45.415272+00:00",
+  "operations": [
+    {
+      "action": "reserve",
+      "service": "Ratchet",
+      "status": 200,
+      "actor": "A"
+    },
+    {
+      "action": "reserve",
+      "service": "Ratchet",
+      "status": 409,
+      "actor": "B",
+      "message": "Ratchet protected capacity. The requested unit was unavailable.",
+      "code": "INSUFFICIENT_AVAILABILITY"
+    },
+    {
+      "action": "release",
+      "service": "Ratchet",
+      "status": 403,
+      "actor": "B",
+      "message": "Ratchet denied release. Only the owner can release this hold."
+    },
+    {
+      "action": "release",
+      "service": "Ratchet",
+      "status": 200,
+      "actor": "A"
+    }
+  ],
+  "samples": [
+    {
+      "elapsed_s": 0.83,
+      "wall_s": 0.83,
+      "state": "pending",
+      "bronze": null,
+      "silver": null,
+      "version": null
+    },
+    {
+      "elapsed_s": 15.84,
+      "wall_s": 15.84,
+      "state": "pending",
+      "bronze": null,
+      "silver": null,
+      "version": null
+    },
+    {
+      "elapsed_s": 30.93,
+      "wall_s": 30.93,
+      "state": "pending",
+      "bronze": null,
+      "silver": null,
+      "version": null
+    },
+    {
+      "elapsed_s": 45.94,
+      "wall_s": 45.94,
+      "state": "pending",
+      "bronze": null,
+      "silver": null,
+      "version": null
+    },
+    {
+      "elapsed_s": 61.18,
+      "wall_s": 61.18,
+      "state": "pending",
+      "bronze": null,
+      "silver": null,
+      "version": null
+    },
+    {
+      "elapsed_s": 76.19,
+      "wall_s": 76.19,
+      "state": "pending",
+      "bronze": null,
+      "silver": null,
+      "version": null
+    },
+    {
+      "elapsed_s": 91.25,
+      "wall_s": 91.25,
+      "state": "pending",
+      "bronze": null,
+      "silver": null,
+      "version": null
+    },
+    {
+      "elapsed_s": 106.26,
+      "wall_s": 106.26,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": null
+    },
+    {
+      "elapsed_s": 121.36,
+      "wall_s": 121.36,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": null
+    },
+    {
+      "elapsed_s": 136.37,
+      "wall_s": 136.37,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 1
+    },
+    {
+      "elapsed_s": 151.44,
+      "wall_s": 151.44,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 1
+    },
+    {
+      "elapsed_s": 166.45,
+      "wall_s": 166.45,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 1
+    },
+    {
+      "elapsed_s": 181.67,
+      "wall_s": 181.67,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 3
+    },
+    {
+      "elapsed_s": 196.68,
+      "wall_s": 196.68,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 3
+    },
+    {
+      "elapsed_s": 211.74,
+      "wall_s": 211.74,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 3
+    },
+    {
+      "elapsed_s": 226.74,
+      "wall_s": 226.74,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 3
+    },
+    {
+      "elapsed_s": 241.94,
+      "wall_s": 241.94,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 5
+    },
+    {
+      "elapsed_s": 256.95,
+      "wall_s": 256.95,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 5
+    },
+    {
+      "elapsed_s": 272.0,
+      "wall_s": 272.0,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 7
+    },
+    {
+      "elapsed_s": 287.01,
+      "wall_s": 287.01,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 7
+    },
+    {
+      "elapsed_s": 302.12,
+      "wall_s": 302.12,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 7
+    },
+    {
+      "elapsed_s": 317.13,
+      "wall_s": 317.13,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 7
+    },
+    {
+      "elapsed_s": 332.25,
+      "wall_s": 332.25,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 7
+    },
+    {
+      "elapsed_s": 347.26,
+      "wall_s": 347.26,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 9
+    },
+    {
+      "elapsed_s": 362.34,
+      "wall_s": 362.34,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 10
+    },
+    {
+      "elapsed_s": 377.36,
+      "wall_s": 377.36,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 10
+    },
+    {
+      "elapsed_s": 392.41,
+      "wall_s": 392.41,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 11
+    },
+    {
+      "elapsed_s": 407.42,
+      "wall_s": 407.42,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 11
+    },
+    {
+      "elapsed_s": 422.5,
+      "wall_s": 422.5,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 13
+    },
+    {
+      "elapsed_s": 437.5,
+      "wall_s": 437.5,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 13
+    },
+    {
+      "elapsed_s": 452.64,
+      "wall_s": 452.64,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 15
+    },
+    {
+      "elapsed_s": 467.65,
+      "wall_s": 467.65,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 15
+    },
+    {
+      "elapsed_s": 482.76,
+      "wall_s": 482.76,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 17
+    },
+    {
+      "elapsed_s": 497.77,
+      "wall_s": 497.77,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 17
+    },
+    {
+      "elapsed_s": 512.85,
+      "wall_s": 512.85,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 17
+    },
+    {
+      "elapsed_s": 527.86,
+      "wall_s": 527.86,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 19
+    },
+    {
+      "elapsed_s": 542.98,
+      "wall_s": 542.98,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 19
+    },
+    {
+      "elapsed_s": 557.99,
+      "wall_s": 557.99,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 20
+    },
+    {
+      "elapsed_s": 573.09,
+      "wall_s": 573.09,
+      "state": "pending",
+      "bronze": 3,
+      "silver": 3,
+      "version": 20
+    },
+    {
+      "elapsed_s": 588.1,
+      "wall_s": 588.1,
+      "state": "finalized",
+      "bronze": 3,
+      "silver": 3,
+      "version": 21
+    }
+  ],
+  "final": {
+    "state": "finalized",
+    "message": "Committed windows match the accepted events.",
+    "bronze_records": 3,
+    "accepted_events": 3,
+    "rows": [
+      {
+        "window_start": "2026-11-28 02:10:00",
+        "window_end": "2026-11-28 02:15:00",
+        "resource_id": "1e2d0139-5929-4787-be7c-acabc146b848",
+        "created_count": 1,
+        "confirmed_count": 0,
+        "released_count": 1,
+        "expired_count": 0,
+        "rejected_count": 1,
+        "attempt_count": 2,
+        "approx_distinct_holders": 2,
+        "rule_id": "availability_pressure_v1",
+        "min_attempts": 20,
+        "min_rejection_rate": 0.5,
+        "rejection_rate": 0.5,
+        "availability_pressure": false
+      }
+    ],
+    "totals": {
+      "created_count": 1,
+      "rejected_count": 1,
+      "released_count": 1,
+      "confirmed_count": 0,
+      "expired_count": 0,
+      "attempt_count": 2
+    },
+    "table_version": 21,
+    "table_commit_time": "2026-11-28 02:21:55.947000",
+    "observed_at": "2026-11-28T02:22:28.774603+00:00"
+  }
+}

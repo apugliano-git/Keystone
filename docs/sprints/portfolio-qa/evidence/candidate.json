@@ -1,0 +1,20 @@
+{
+  "README.md": "308978d92c6f29bc199202f14bd64b1ae6339c4703656c09e89b23789ff493f4",
+  "docs/local-live-demo.md": "9b6b7b8a54ae8888d0224a6010ff9b13342e45568952e28b2d413564f1438491",
+  "showcase/dist/home.html": "22d90961ffd6b49a575e877764346883f37185422c9e762a5232fbd85fa35c61",
+  "showcase/dist/index.html": "7eb55355ca027ab402943a925e7793a439dd6699ac86caa2a1ba159f8e2260fe",
+  "showcase/dist/keystone-preview.png": "235c2dfa25874ee95dce50e4003e825de17471cf9d8a0ecb2a1342727a3c8d78",
+  "showcase/dist/live.html": "068b34457c9a6eb22386026c82430636373299256bc8ba53bb7f0aa3919b8e2a",
+  "showcase/dist/live.js": "4e88b3e4c60500291b50fe524db7ee605725d2b5586c1cd744f6973c7d009632",
+  "showcase/dist/reservation-demo.webm": "c0344c941347ee5aa4d967e4fa17445092c25d28928f83c640edf6e0b999a578",
+  "showcase/dist/style.css": "53ea87830de66b1696057f107b6a1766e8e839f54474e0857b637df1fd6978c2",
+  "showcase/dist/trace.html": "32bc7b0e1ed4724b0e728b61fe44e09028c3f6a68f5ad3c8eef56d3378057092",
+  "showcase/dist/trace.js": "643b9227d5f9f5a4541be13f4024e11c139b2800e5799b9bb05294d1f7e57f8e",
+  "showcase/live.py": "263965cb1bfd24a2047bca266d37fb47f849cc24923bdfae1d9fc10a84583fba",
+  "showcase/metrics.py": "644f0efff794070c3ec7aff2058d35b2354cb90eda8ffff36fcabdcbc023c0eb",
+  "showcase/nexa_bridge.py": "3e87e1cf603b1816fa396239114b4cc0d4d54add70346060fd87bb49d05a2331",
+  "showcase/tests/test_http.py": "9ea0039b8a3ef676d516079827044f68b69c6b4a8f0a40352628763833eb2fc7",
+  "showcase/tests/test_lab.py": "bfc90c44a091170369f8c9f2785e54c7d3667011eedd65df26c2e77b48619b3a",
+  "showcase/tests/test_live_js.cjs": "ac66c79c3cc4ae01a1a43963f509d234b452b51b361c43e353c8d1f95db9e6c1",
+  "showcase/tests/test_metrics.py": "65ccf07d4833bf0cf7d14e1df973f7f5e1af847e50306e9d6f0f3792f1b6741c"
+}

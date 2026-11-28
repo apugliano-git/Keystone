@@ -4,17 +4,17 @@ An interactive engineering portfolio connecting authentication, concurrent reser
 
 **Status: standalone local showcase started; no public deployment.** The recorded Ratchet case and live local Cypher/Ratchet/Nexa lab are available. The synthetic native-agent pilot is a development-process experiment, not an implemented product feature. See the [approved architecture](docs/architecture.md) and [development procedure](docs/development.md).
 
-The [native coordination pilot](docs/pilot/report.md) is completed and accepted. The local integration has [verified functional evidence](docs/sprints/integration/report.md); uninterrupted 15-minute timing and browser acceptance remain open.
+The [native coordination pilot](docs/pilot/report.md) is completed and accepted. The local integration has [verified functional evidence](docs/sprints/integration/report.md); the [portfolio QA report](docs/sprints/portfolio-qa/report.md) records the browser checks and an uninterrupted Gold result in 9 minutes 48 seconds.
 
 ## Local showcase
 
-Open [the standalone portfolio home](showcase/dist/home.html) in a browser to review the first case without a server. For an HTTP preview, run this from the repository root:
+Open [the standalone portfolio home](showcase/dist/index.html) in a browser to review the first case without a server. For an HTTP preview, run this from the repository root:
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1 --directory showcase/dist
 ```
 
-Open [the local preview](http://127.0.0.1:8765/home.html). The recorded showcase serves only static files. To send real requests to disposable Cypher and Ratchet instances, see the [local reservation lab](docs/local-live-demo.md). See the [frontend design guidelines](docs/design-guidelines.md).
+Open [the local preview](http://127.0.0.1:8765/). The recorded showcase serves only static files. To send real requests to disposable Cypher and Ratchet instances, see the [local reservation lab](docs/local-live-demo.md). See the [frontend design guidelines](docs/design-guidelines.md).
 
 ## The idea
 
@@ -56,7 +56,7 @@ The approved goal is a professional backend and data-engineering portfolio. Deli
 
 Hosting, the frontend stack, cross-service correlation, and analytics-serving contracts remain open. Infrastructure spending must be zero; no hosting provider or always-on execution model has been confirmed. Product sprints and deployments require explicit approval.
 
-Implementation, setup instructions, measurements, and a live demo link will be added as they become available.
+The static portfolio includes a short recorded execution. Live controls require the disposable local services.
 
 ## Author
 
