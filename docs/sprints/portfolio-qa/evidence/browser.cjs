@@ -2,28 +2,56 @@
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
+const {readFileSync} = require('node:fs');
 const {pathToFileURL} = require('node:url');
 
 async function checkStatic(page) {
   const directory = pathToFileURL(resolve('showcase/dist') + '/');
+  const {accepted_events: events} = JSON.parse(readFileSync(resolve(__dirname, 'candidate-gold.json'), 'utf8'));
   for (const width of [320, 390, 1200]) {
     await page.setViewportSize({width, height: 630});
-    for (const name of ['home.html', 'trace.html', 'live.html']) {
+    await page.goto(new URL('home.html', directory).href);
+    await page.waitForURL('**/index.html');
+    assert.equal(await page.getByRole('heading', {name: 'Explore a case'}).count(), 1);
+    await page.getByRole('link', {name: 'Explore the reservation trace'}).click();
+    await page.waitForURL('**/trace.html');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator(':focus').innerText(), 'Skip to content');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator(':focus').getAttribute('data-step'), '0');
+    for (let i = 1; i < 4; i++) {
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('data-step'), String(i));
+      await page.keyboard.press('Enter');
+      assert.ok(await page.locator('details[open] summary[data-step="' + i + '"]').count());
+      assert.equal(await page.locator('details[open]').count(), 1);
+    }
+    const search = page.getByRole('searchbox');
+    await search.fill('INSUFFICIENCY-NO-MATCH');
+    assert.equal(await page.getByRole('status').innerText(), 'No recorded events match.');
+    await search.fill('REJECTED');
+    assert.equal(await page.getByRole('status').innerText(), '1 of 3 recorded events');
+    await search.fill('offset 3');
+    assert.equal(await page.getByRole('status').innerText(), '1 of 3 recorded events');
+    for (const event of events) {
+      await search.fill(event.eventId);
+      assert.equal(await page.getByRole('status').innerText(), '1 of 3 recorded events');
+      assert.match(await page.locator('#events li:visible').innerText(), new RegExp('Offset ' + event.offset));
+      assert.ok((await page.locator('#events li:visible').innerText()).includes(event.eventType));
+    }
+    assert.equal(await page.getByRole('status').innerText(), '1 of 3 recorded events');
+    await search.fill('');
+    assert.equal(await page.getByRole('status').innerText(), '3 of 3 recorded events');
+    await page.getByRole('link', {name: 'Back to cases'}).click();
+    await page.getByRole('link', {name: 'Explore the duplicate event case'}).click();
+    await page.waitForURL('**/redelivery.html');
+    assert.equal(await page.getByRole('heading', {name: 'One event, counted once'}).count(), 1);
+    for (const name of ['index.html', 'trace.html', 'redelivery.html', 'live.html']) {
       await page.goto(new URL(name, directory).href);
-      if (name === 'home.html') await page.waitForURL('**/index.html');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name);
       if (name === 'live.html') assert.ok(await page.locator('[data-action=reserve]').isDisabled());
-      if (name !== 'trace.html') continue;
-      await page.keyboard.press('Tab');
-      assert.equal(await page.locator(':focus').innerText(), 'Skip to content');
-      await page.keyboard.press('Enter');
-      for (let i = 0; i < 4; i++) {
-        await page.keyboard.press('Tab');
-        assert.equal(await page.locator(':focus').getAttribute('data-step'), String(i));
-        await page.keyboard.press('Enter');
-        assert.equal(await page.locator(':focus').getAttribute('aria-pressed'), 'true');
-      }
-      await page.waitForFunction(() => document.querySelector('video').readyState >= 1);
+      if (name === 'trace.html') await page.waitForFunction(() => document.querySelector('video').readyState >= 1);
     }
   }
 }

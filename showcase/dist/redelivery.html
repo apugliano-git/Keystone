@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See how Nexa handled a repeated Kafka event without counting the reservation twice.">
+<title>One event, counted once · Keystone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="portfolio">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap portfolio-header">
+  <a class="portfolio-brand" href="index.html#cases">← Back to cases</a>
+  <nav aria-label="Case navigation"><a href="#evidence">Evidence</a></nav>
+</header>
+<main class="wrap case-content" id="main" tabindex="-1">
+  <section class="case-intro" aria-labelledby="title">
+    <p class="byline">Recorded redelivery test · Synthetic data · November 28, 2026 UTC</p>
+    <h1 id="title">One event, counted once</h1>
+    <p class="lead">I sent a copy of the hold-creation event back to Kafka to check whether Nexa would inflate the reservation metrics.</p>
+  </section>
+  <section class="portfolio-section" aria-labelledby="stages-title">
+    <h2 id="stages-title">Follow the duplicate</h2>
+    <p>Open each stage to see what it retained from the same resource.</p>
+    <div class="request-list">
+      <details name="stages" open>
+        <summary><span>Bronze · Raw records</span><code>4</code></summary>
+        <div class="request-result"><p>Bronze retained all four Kafka records for traceability, including the redelivered copy.</p></div>
+      </details>
+      <details name="stages">
+        <summary><span>Silver · Unique events</span><code>3</code></summary>
+        <div class="request-result"><p>Nexa kept one event per event ID. Silver retained a hold creation, a capacity rejection and a release.</p></div>
+      </details>
+      <details name="stages">
+        <summary><span>Gold · Reservation attempts</span><code>2</code></summary>
+        <div class="request-result"><p>Gold version 31 counted one creation and one rejection. Release is a separate outcome. The source event count stayed at three after redelivery.</p></div>
+      </details>
+    </div>
+  </section>
+  <section class="portfolio-section" id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Verify the result</h2>
+    <ul class="link-list">
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/evidence/redelivery-gold.json">Redelivery event IDs and Gold data on GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/report.md#real-redelivery-and-timing">Redelivery procedure on GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a class="action-link" href="https://github.com/apugliano-git/Nexa-data-engineering-pipeline">Nexa source on GitHub <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap portfolio-footer"><a href="index.html#cases">All cases</a><a href="trace.html">Reservation case →</a></footer>
+</body>
+</html>

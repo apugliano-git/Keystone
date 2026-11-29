@@ -5,6 +5,8 @@ const history = document.getElementById('lab-history');
 const resource = document.getElementById('resource-id');
 const metricsStatus = document.getElementById('metrics-status');
 const metricsResult = document.getElementById('metrics-result');
+const metricsSummary = document.getElementById('metrics-summary');
+const metricsDetails = document.getElementById('metrics-details');
 const refresh = document.getElementById('refresh-metrics');
 let uncertain = false;
 let connected = false;
@@ -12,6 +14,13 @@ let busy = false;
 let revision = 0;
 let metricsBusy = false;
 let metricsTimer;
+
+function clearMetrics() {
+  metricsSummary.textContent = '';
+  metricsResult.textContent = '';
+  metricsDetails.hidden = true;
+  metricsDetails.open = false;
+}
 
 function controls() {
   actor.disabled = busy || !connected;
@@ -31,7 +40,7 @@ for (const button of buttons) {
     controls();
     status.textContent = 'Waiting for the local services…';
     metricsStatus.textContent = 'Pending · an operation is in progress.';
-    metricsResult.textContent = '';
+    clearMetrics();
     try {
       const response = await fetch('/lab/operation', {
         method: 'POST',
@@ -88,7 +97,7 @@ async function readMetrics() {
     controls();
     if (uncertain) {
       metricsStatus.textContent = 'unknown · An operation had an unknown outcome. Prepare a fresh resource.';
-      metricsResult.textContent = '';
+      clearMetrics();
       return;
     }
     const response = await fetch('/lab/metrics', {headers: {'X-Keystone-Read': '1'}});
@@ -97,6 +106,13 @@ async function readMetrics() {
     if (observedRevision !== revision) return;
     if (!['empty', 'pending', 'finalized', 'stale', 'unavailable', 'timeout', 'error', 'unknown'].includes(result.state)) throw new Error();
     metricsStatus.textContent = result.state + ' · ' + result.message;
+    const counts = [];
+    if (Number.isInteger(result.bronze_records)) counts.push(`Bronze records: ${result.bronze_records}`);
+    if (Number.isInteger(result.accepted_events)) counts.push(`Silver events: ${result.accepted_events}`);
+    if (Number.isInteger(result.totals?.attempt_count)) counts.push(`Attempts in committed windows: ${result.totals.attempt_count}`);
+    metricsSummary.textContent = counts.join(' · ');
+    metricsDetails.hidden = !result.totals;
+    if (!result.totals) metricsDetails.open = false;
     metricsResult.textContent = result.totals ? JSON.stringify({
       resource_id: state.resource_id, bronze_records: result.bronze_records,
       accepted_events: result.accepted_events, totals: result.totals, windows: result.rows,
@@ -106,7 +122,7 @@ async function readMetrics() {
     if (!['unavailable', 'timeout', 'error', 'unknown'].includes(result.state)) metricsTimer = setTimeout(readMetrics, 15000);
   } catch {
     if (observedRevision !== revision) return;
-    metricsResult.textContent = '';
+    clearMetrics();
     metricsStatus.textContent = 'Pipeline unavailable. No current result is asserted. Refresh after recovery.';
     if (!connected) status.textContent = 'Open this page through the local lab server. The static preview cannot send service requests.';
   } finally {

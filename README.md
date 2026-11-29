@@ -23,14 +23,14 @@ The application and its tests live in `showcase/`. The static walkthrough lives 
 
 | Start here | What it demonstrates |
 | --- | --- |
-| [Browser trace](showcase/dist/trace.js) | Inspecting recorded HTTP outcomes and inventory transitions in the browser |
+| [Browser trace](showcase/dist/trace.html) and [event filter](showcase/dist/trace.js) | Inspecting recorded HTTP outcomes, inventory transitions and Kafka events in the browser |
 | [Local lab](showcase/live.py) | Disposable service setup, per-user token renewal, and explicit handling of unknown reservation outcomes |
 | [Nexa bridge](showcase/nexa_bridge.py) and [metric projection](showcase/metrics.py) | Correlating events to a reservation resource and checking a committed window against accepted events |
 | [Regression tests](showcase/tests) | Relay access checks, token expiry, duplicate clicks, and incomplete metric states |
 
 ## Run it
 
-From a checkout, open `showcase/dist/index.html` in a browser for the interactive recorded case. The full lab runs real engines with synthetic data. Reproducing the recorded integration requires the reviewed builds and a Ratchet migration that was local to the run. [Local lab guide](docs/local-live-demo.md)
+From a checkout, open `showcase/dist/index.html` in a browser to explore the recorded reservation trace and the duplicate-event case. The full lab runs real engines with synthetic data. Reproducing the recorded integration requires the reviewed builds and a Ratchet migration that was local to the run. [Local lab guide](docs/local-live-demo.md)
 
 Run the tests from the repository root with Python 3.12 and Node.js 22. The HTTP tests bind to loopback.
 

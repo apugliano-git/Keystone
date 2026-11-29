@@ -11,7 +11,7 @@ function page(fetch, protocol = 'http:') {
     addEventListener(name, callback) { this.listeners[name] = callback; },
     setAttribute() {}, prepend(item) { this.items.unshift(item); },
   });
-  const ids = Object.fromEntries(['actor', 'lab-status', 'lab-history', 'metrics-status', 'metrics-result', 'refresh-metrics', 'resource-id'].map(id => [id, element()]));
+  const ids = Object.fromEntries(['actor', 'lab-status', 'lab-history', 'metrics-status', 'metrics-result', 'metrics-summary', 'metrics-details', 'refresh-metrics', 'resource-id'].map(id => [id, element()]));
   const buttons = ['reserve', 'release', 'reset'].map(element);
   const storage = new Map();
   const context = {sessionStorage: {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key)}, document: {getElementById: id => ids[id], querySelectorAll: () => buttons, createElement: () => element()},
@@ -59,15 +59,19 @@ test('metrics failure clears a previous finalized result', async () => {
   const ui = page(async path => {
     if (path === '/lab/state') return response(ready);
     if (fail) throw new Error('offline');
-    return response({state: 'finalized', message: 'Committed', totals: {created_count: 1}, table_commit_time: '2026-11-27'});
+    return response({state: 'finalized', message: 'Committed', bronze_records: 4, accepted_events: 3, totals: {created_count: 1, attempt_count: 2}, table_commit_time: '2026-11-27'});
   });
   await settle();
   assert.match(ui.ids['metrics-result'].textContent, /created_count/);
   assert.match(ui.ids['metrics-result'].textContent, /table_commit_time/);
+  assert.equal(ui.ids['metrics-summary'].textContent, 'Bronze records: 4 · Silver events: 3 · Attempts in committed windows: 2');
+  assert.equal(ui.ids['metrics-details'].hidden, false);
   fail = true;
   await ui.ids['refresh-metrics'].listeners.click();
   assert.equal(ui.ids['metrics-result'].textContent, '');
   assert.match(ui.ids['metrics-status'].textContent, /unavailable/i);
+  assert.equal(ui.ids['metrics-summary'].textContent, '');
+  assert.equal(ui.ids['metrics-details'].hidden, true);
 });
 
 test('lost operation response cannot display a finalized result', async () => {

@@ -3,48 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Keystone engineering portfolio: an annotated reservation trace from Ratchet.">
+<meta name="description" content="Follow four recorded reservation requests from the Ratchet HTTP response to committed Nexa metrics.">
 <title>The last unit · Keystone</title>
 <link rel="stylesheet" href="style.css">
 <script src="trace.js" defer></script>
 </head>
-<body>
+<body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap"><a class="brand" href="index.html" aria-label="Keystone home"><span class="mark" aria-hidden="true">K</span> Keystone</a><span>ENGINEERING PORTFOLIO</span><a href="#pipeline">Evidence <span aria-hidden="true">↘</span></a></header>
-<main id="main" class="wrap">
-<section class="intro" aria-labelledby="title">
-  <div><p class="eyebrow"><span>CASE 01</span><span class="rule"></span> RATCHET / RESERVATIONS</p><h1 id="title">The last unit<span>.</span></h1><p class="lede">Two users. One available unit. A recorded walkthrough of how Ratchet handles capacity, ownership, and event delivery.</p></div>
-  <aside class="record"><p class="eyebrow"><span class="dot"></span> RECORDED CASE</p><p>Synthetic users and inventory.<br>No live requests from this page.</p><p class="mono">VERIFIED RUN · 28 NOV 2026 UTC</p></aside>
-</section>
-<section class="case" aria-labelledby="trace-title">
-  <header class="section-head"><div><p class="eyebrow">01 / WALKTHROUGH</p><h2 id="trace-title">Reservation trace</h2></div><p>Select a step to inspect the response.</p></header>
-  <div class="workspace">
-    <nav class="steps" aria-label="Reservation steps">
-      <button type="button" aria-controls="result" aria-pressed="true" data-step="0"><span class="index">01</span><span><strong>A reserves the unit</strong><small>POST · Create hold</small></span><span class="outcome good">200</span></button>
-      <button type="button" aria-controls="result" aria-pressed="false" data-step="1"><span class="index">02</span><span><strong>B tries to reserve</strong><small>POST · Create hold</small></span><span class="outcome warn">409</span></button>
-      <button type="button" aria-controls="result" aria-pressed="false" data-step="2"><span class="index">03</span><span><strong>B tries to release A’s hold</strong><small>Release hold</small></span><span class="outcome warn">403</span></button>
-      <button type="button" aria-controls="result" aria-pressed="false" data-step="3"><span class="index">04</span><span><strong>A releases the hold</strong><small>Release hold</small></span><span class="outcome good">200</span></button>
-    </nav>
-    <noscript><p>Interactive inspection requires JavaScript. The step list and evidence remain readable.</p></noscript>
-    <article class="result" id="result" aria-live="polite" aria-atomic="true">
-      <div class="result-top"><span id="step-number">STEP 01 / 04</span><span id="status" class="good">HTTP 200</span></div>
-      <h3 id="step-title">Hold created</h3>
-      <p id="description">A takes the only available unit. Ratchet accepts the hold and records the creation event.</p>
-      <dl><div><dt>Available units</dt><dd id="stock">1 → 0</dd></div><div><dt>Reported event</dt><dd id="event">RESERVATION_HOLD_CREATED</dd></div></dl>
-    </article>
-  </div>
-</section>
-<section class="evidence" id="pipeline" aria-labelledby="pipeline-title">
-  <div><p class="eyebrow">02 / VERIFIED RUN</p><h2 id="pipeline-title">From HTTP to Gold</h2></div>
-  <div class="evidence-copy" id="evidence">
-    <p>In the November 28 UTC run, Kafka recorded A’s hold at offset 3, B’s capacity rejection at offset 4, and A’s release at offset 5. All three events share a resource and Kafka partition. B’s forbidden release left the hold intact.</p>
-    <p>Nexa accepted three events. The lab first observed a committed window matching the HTTP outcomes after <strong>9 min 48 s</strong>. It counted two reservation attempts and one capacity rejection. The rejection rate was 50%, with too few attempts to meet the rule’s minimum of 20.</p>
-    <p><a href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/evidence/candidate-timing.json">Inspect HTTP responses and timing</a> · <a href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/evidence/candidate-gold.json">Inspect event IDs, Kafka offsets and the committed window</a> · <a href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/report.md">Read the verification report</a></p>
-    <h3>Watch the local lab</h3><p>A separate recording shows the same four operations against the local services. A reserves (200), B hits capacity (409), B is denied release (403), and A releases (200).</p>
-    <video controls playsinline preload="metadata" aria-label="Recorded four-step local reservation run" src="reservation-demo.webm"></video>
-  </div>
-</section>
+<header class="wrap portfolio-header">
+  <a class="portfolio-brand" href="index.html#cases">← Back to cases</a>
+  <nav aria-label="Case navigation"><a href="#evidence">Evidence</a></nav>
+</header>
+<main class="wrap case-content" id="main" tabindex="-1">
+  <section class="case-intro" aria-labelledby="title">
+    <p class="byline">Recorded local run · Synthetic data · November 28, 2026 UTC</p>
+    <h1 id="title">The last unit</h1>
+    <p class="lead">Two users compete for one unit. Open a step to see Ratchet’s response, the effect on stock and the corresponding event.</p>
+  </section>
+  <section class="portfolio-section" aria-labelledby="steps-title">
+    <h2 id="steps-title">Follow the requests</h2>
+    <div class="request-list">
+      <details name="requests" open>
+        <summary data-step="0"><span>A reserves the unit</span><code>200</code></summary>
+        <div class="request-result">
+          <p>Ratchet accepts A’s request and holds the last unit.</p>
+          <dl><div><dt>Available units</dt><dd>1 → 0</dd></div><div><dt>Recorded event</dt><dd>Hold created · offset 3</dd></div></dl>
+        </div>
+      </details>
+      <details name="requests">
+        <summary data-step="1"><span>B tries to reserve it</span><code class="warn">409</code></summary>
+        <div class="request-result">
+          <p>Ratchet rejects the request because A still holds the only unit. Response code: <code>INSUFFICIENT_AVAILABILITY</code>.</p>
+          <dl><div><dt>Available units</dt><dd>0 → 0</dd></div><div><dt>Recorded event</dt><dd>Reservation rejected · offset 4</dd></div></dl>
+        </div>
+      </details>
+      <details name="requests">
+        <summary data-step="2"><span>B tries to release A’s hold</span><code class="warn">403</code></summary>
+        <div class="request-result">
+          <p>Ratchet identifies B and denies the release because A owns the hold.</p>
+          <dl><div><dt>Available units</dt><dd>0 → 0</dd></div><div><dt>Recorded event</dt><dd>None</dd></div></dl>
+        </div>
+      </details>
+      <details name="requests">
+        <summary data-step="3"><span>A releases the hold</span><code>200</code></summary>
+        <div class="request-result">
+          <p>Ratchet accepts the owner’s release and restores the unit.</p>
+          <dl><div><dt>Available units</dt><dd>0 → 1</dd></div><div><dt>Recorded event</dt><dd>Hold released · offset 5</dd></div></dl>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="portfolio-section" id="pipeline" aria-labelledby="pipeline-title">
+    <h2 id="pipeline-title">Find the recorded events</h2>
+    <p>These three events share one resource and Kafka partition. The search filters this run in your browser.</p>
+    <div class="event-filter" hidden>
+      <label for="event-query">Filter by type, offset or event ID</label>
+      <input type="search" id="event-query" placeholder="Try rejected or offset 3" aria-controls="events">
+      <p role="status">3 of 3 recorded events</p>
+    </div>
+    <ul class="event-list" id="events">
+      <li><span>Offset 3</span><strong>RESERVATION_HOLD_CREATED</strong><code>71fe8038-06fe-4141-85df-c7e06038bfeb</code></li>
+      <li><span>Offset 4</span><strong>RESERVATION_REJECTED</strong><code>43fa360d-f2e4-49c4-a35f-740e697a1450</code></li>
+      <li><span>Offset 5</span><strong>RESERVATION_RELEASED</strong><code>7da223bd-560d-42c1-bc5a-c4a6b13ff367</code></li>
+    </ul>
+    <div class="case-result">
+      <h3>What Nexa counted</h3>
+      <p>Gold counted two attempts, including one capacity rejection, for a 50% rejection rate. The lab first observed the matching committed window after <strong>9 min 48 s</strong>. The pressure rule requires at least 20 attempts.</p>
+    </div>
+  </section>
+  <section class="portfolio-section" aria-labelledby="video-title">
+    <h2 id="video-title">Watch the lab run</h2>
+    <p>A separate recording shows the same four requests against the local services in nine seconds.</p>
+    <video controls playsinline preload="metadata" poster="reservation-demo.jpg" aria-label="Recorded four-step local reservation run" src="reservation-demo.webm"></video>
+  </section>
+  <section class="portfolio-section" id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Verify the result</h2>
+    <ul class="link-list">
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/evidence/candidate-timing.json">HTTP responses and timing on GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/evidence/candidate-gold.json">Event IDs and Gold data on GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/report.md">Verification report on GitHub <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
 </main>
-<footer class="mast wrap"><span class="brand">Keystone</span><span>CASE 01 · RATCHET</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+<footer class="wrap portfolio-footer"><a href="index.html#cases">All cases</a><a href="redelivery.html">Duplicate event case →</a></footer>
 </body>
 </html>

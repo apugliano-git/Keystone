@@ -7,16 +7,18 @@
 <link rel="stylesheet" href="style.css">
 <script src="live.js" defer></script>
 </head>
-<body>
+<body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">K</span> Keystone</a><span>ENGINEERING PORTFOLIO</span><a href="trace.html">Recorded trace ↗</a></header>
-<main class="wrap" id="main">
-<section class="intro" aria-labelledby="title">
-  <div><p class="eyebrow">LOCAL LAB <span class="rule"></span> CYPHER / RATCHET</p><h1 id="title">Try a reservation<span>.</span></h1><p class="lede">Two synthetic users share a resource with one unit. Choose a user and send a request. Cypher authenticates the user and Ratchet decides the outcome.</p></div>
-  <aside class="record"><p class="eyebrow">A FOUR-STEP EXPERIMENT</p><p>Reserve as A, reserve as B, release as B, then release as A.</p></aside>
+<header class="wrap portfolio-header"><a class="portfolio-brand" href="index.html#cases">← Back to cases</a><nav aria-label="Lab navigation"><a href="trace.html">Recorded run</a></nav></header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="case-intro" aria-labelledby="title">
+  <p class="byline">Live local lab · Synthetic data</p>
+  <h1 id="title">Run the reservation check</h1>
+  <p class="lead">Choose a user and send a request. Cypher authenticates the user and Ratchet decides the outcome.</p>
+  <p>Start with one unit. Reserve as A, try reserving as B, try releasing as B, then release as A. Expect <code>200 → 409 → 403 → 200</code>.</p>
 </section>
 <section class="case" aria-labelledby="console-title">
-  <header class="section-head"><div><p class="eyebrow">01 / OPERATOR CONSOLE</p><h2 id="console-title">Reservation lab</h2></div><p>Synthetic data · one unit per resource</p></header>
+  <header class="section-head"><h2 id="console-title">Send a request</h2></header>
   <div class="workspace">
     <form id="controls" class="lab-controls">
       <p>Current resource · <code id="resource-id">Waiting for local lab</code></p><label for="actor">Act as</label>
@@ -28,18 +30,24 @@
       </div>
     </form>
     <article class="result" aria-labelledby="response-title">
-      <div class="result-top"><span>SESSION TRACE</span></div>
       <h3 id="response-title">Service responses</h3>
       <p id="lab-status" role="status">Open this page through the local lab server to send requests.</p>
+      <p><a href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Local lab setup on GitHub</a></p>
       <ol id="lab-history" class="lab-history" reversed aria-label="Responses, newest first"></ol>
     </article>
   </div>
 </section>
 <section class="case" aria-labelledby="metrics-title">
-<header class="section-head"><div><p class="eyebrow">02 / NEXA PIPELINE</p><h2 id="metrics-title">From events to metrics</h2></div><button type="button" id="refresh-metrics">Refresh pipeline</button></header>
-<p>Reads real broker events through Bronze, Silver and committed Gold windows. Normal event-time finalization can take 5–15 minutes. While this page is open, auxiliary reservations advance real event time on a separate resource for up to 15 minutes. They are excluded from these target totals.</p>
+<header class="section-head"><h2 id="metrics-title">Check the metrics</h2><button type="button" id="refresh-metrics">Refresh pipeline</button></header>
+<p>When Nexa is enabled, this section tracks the current resource from the broker to the committed Gold window. Leave the page open for up to 15 minutes. Auxiliary reservations on a different resource advance event time and stay outside these totals.</p>
 <p id="metrics-status" role="status">Pipeline has not been checked yet.</p>
-<pre id="metrics-result" class="metrics-output" aria-label="Nexa committed metrics"></pre>
+<p id="metrics-summary"></p>
+<div class="request-list">
+  <details id="metrics-details" hidden>
+    <summary><span>Inspect the committed snapshot</span></summary>
+    <pre id="metrics-result" class="metrics-output" aria-label="Nexa committed metrics"></pre>
+  </details>
+</div>
 </section>
 </main>
 </body>

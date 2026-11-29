@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Follow a reservation from an authenticated HTTP request through Kafka to committed analytics.">
-<title>Keystone · Engineering portfolio</title>
+<meta name="description" content="Augusto Pugliano built the identity, reservation and analytics engines behind Keystone. Explore the results from real local runs.">
+<title>Keystone · Augusto Pugliano</title>
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Keystone · Backend and data engineering by Augusto Pugliano">
@@ -12,19 +12,71 @@
 <meta property="og:image" content="keystone-preview.png">
 <meta property="og:image:alt" content="Keystone engineering portfolio and its recorded reservation case">
 </head>
-<body>
+<body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap"><span class="brand"><span class="mark" aria-hidden="true">K</span> Keystone</span><span>ENGINEERING PORTFOLIO</span><a href="#cases">Cases <span aria-hidden="true">↓</span></a></header>
-<main id="main" class="wrap">
-<section class="intro" aria-labelledby="title">
-  <div><p class="eyebrow"><span>FIELD NOTES</span><span class="rule"></span> SOFTWARE IN PRACTICE</p><h1 id="title">Keystone<span>.</span></h1><p class="lede">Follow two users competing for one unit, from an authenticated HTTP request through Kafka to a committed analytics window.</p></div>
-  <aside class="record"><p class="eyebrow"><span class="dot"></span> RECORDED PORTFOLIO</p><p>Explore the responses and events from a local run with synthetic data.</p></aside>
-</section>
-<section class="evidence" id="cases" aria-labelledby="cases-title">
-  <div><p class="eyebrow">01 / CASE INDEX</p><h2 id="cases-title">Explore a case</h2></div>
-  <div class="evidence-copy"><p class="eyebrow">RATCHET / RESERVATIONS</p><h3>The last unit</h3><p>Two users contend for one unit. Inspect the four requests, their outcomes, and the reservation events reported by Ratchet.</p><a href="trace.html">Open the recorded trace <span aria-hidden="true">↗</span></a><p><a href="trace.html#pipeline">Follow the HTTP responses into Nexa and watch the real run</a></p><p><a href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Local lab setup and prerequisites</a></p></div>
-</section>
-<section class="evidence"><div><p class="eyebrow">ENGINEERING / AUGUSTO PUGLIANO</p><h2>Inside the systems</h2></div><div class="evidence-copy"><p>I built <a href="https://github.com/apugliano-git/Cypher-Auth-Service">Cypher</a> to authenticate each participant, <a href="https://github.com/apugliano-git/Ratchet-Payments-Engine">Ratchet</a> to enforce capacity and ownership, and <a href="https://github.com/apugliano-git/Nexa-data-engineering-pipeline">Nexa</a> to turn reservation events into deduplicated window metrics.</p><p><a href="https://github.com/apugliano-git/Keystone">Keystone</a> connects these engines in a disposable local lab and presents the recorded evidence here.</p></div></section></main>
-<footer class="mast wrap"><span class="brand">Keystone</span><span>ENGINEERING PORTFOLIO</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+<header class="wrap portfolio-header">
+  <a class="portfolio-brand" href="index.html">Keystone</a>
+  <nav aria-label="Main navigation"><a href="#cases">Cases</a><a href="#engines">Engines</a></nav>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+  <section class="portfolio-hero" aria-labelledby="title">
+    <div>
+      <p class="byline">Augusto Pugliano · Backend &amp; data engineering</p>
+      <h1 id="title">What happens when two people want the last unit?</h1>
+      <p class="lead">I built the three engines behind Keystone. Cypher signs users in, Ratchet decides who gets the unit, and Nexa turns the resulting events into metrics.</p>
+      <a class="primary-action" href="trace.html">Explore the reservation trace</a>
+      <p class="mode-note">Interactive walkthrough of a real recorded run using synthetic data.</p>
+    </div>
+    <figure class="run-preview">
+      <figcaption>One unit, four recorded responses</figcaption>
+      <ol>
+        <li><span>A reserves the unit</span><code>200</code></li>
+        <li><span>B tries to reserve it</span><code class="warn">409</code></li>
+        <li><span>B tries to release A’s hold</span><code class="warn">403</code></li>
+        <li><span>A releases the hold</span><code>200</code></li>
+      </ol>
+      <p>Three resulting events fed the analytics window.</p>
+    </figure>
+  </section>
+
+  <section class="portfolio-section" id="cases" aria-labelledby="cases-title">
+    <h2 id="cases-title">Explore a case</h2>
+    <article class="case-row">
+      <div><h3>The last unit</h3><p>Open the four requests, see how stock changed and find the corresponding Kafka events.</p></div>
+      <a class="action-link" href="trace.html">Open reservation steps <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="case-row">
+      <div><h3>One event, counted once</h3><p>Follow a repeated Kafka event through Nexa. Four records arrived and three distinct events reached Silver.</p></div>
+      <a class="action-link" href="redelivery.html">Explore the duplicate event case <span aria-hidden="true">→</span></a>
+    </article>
+  </section>
+
+  <section class="portfolio-section" id="engines" aria-labelledby="engines-title">
+    <h2 id="engines-title">What I built</h2>
+    <article class="case-row">
+      <div><h3>Cypher</h3><p>I built the identity service that authenticates actors and issues signed JWTs that Ratchet can verify.</p></div>
+      <a class="action-link" href="https://github.com/apugliano-git/Cypher-Auth-Service">Cypher source on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="case-row">
+      <div><h3>Ratchet</h3><p>I built the reservation engine that enforces capacity and hold ownership and publishes what happened.</p></div>
+      <a class="action-link" href="https://github.com/apugliano-git/Ratchet-Payments-Engine">Ratchet source on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="case-row">
+      <div><h3>Nexa</h3><p>I built the streaming pipeline that validates and deduplicates events and commits windowed metrics with Spark and Delta Lake.</p></div>
+      <a class="action-link" href="https://github.com/apugliano-git/Nexa-data-engineering-pipeline">Nexa source on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="case-row">
+      <div><h3>Keystone</h3><p>I connected the three engines in a disposable local lab and built this portfolio so you can inspect the results.</p></div>
+      <a class="action-link" href="https://github.com/apugliano-git/Keystone">Keystone source on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+  </section>
+
+  <section class="portfolio-section" aria-labelledby="local-title">
+    <h2 id="local-title">Run the engines locally</h2>
+    <p class="lead">The local lab sends real requests to the engines using disposable services. It requires the reviewed builds and the matching Ratchet migration.</p>
+    <a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Local lab requirements on GitHub <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer class="wrap portfolio-footer"><span>Augusto Pugliano</span><a href="https://www.linkedin.com/in/augusto-pugliano/">LinkedIn</a></footer>
 </body>
 </html>
