@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Keystone engineering portfolio: explore how backend and data systems behave.">
+<meta name="description" content="Follow a reservation from an authenticated HTTP request through Kafka to committed analytics.">
 <title>Keystone · Engineering portfolio</title>
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
@@ -17,12 +17,12 @@
 <header class="mast wrap"><span class="brand"><span class="mark" aria-hidden="true">K</span> Keystone</span><span>ENGINEERING PORTFOLIO</span><a href="#cases">Cases <span aria-hidden="true">↓</span></a></header>
 <main id="main" class="wrap">
 <section class="intro" aria-labelledby="title">
-  <div><p class="eyebrow"><span>FIELD NOTES</span><span class="rule"></span> SOFTWARE IN PRACTICE</p><h1 id="title">Keystone<span>.</span></h1><p class="lede">Follow what happens when backend systems handle identity, reservations, and event data. Each case explains what you can inspect and what was actually verified.</p></div>
-  <aside class="record"><p class="eyebrow"><span class="dot"></span> RECORDED PORTFOLIO</p><p>The first case is a recorded trace. It does not start services or send live requests.</p></aside>
+  <div><p class="eyebrow"><span>FIELD NOTES</span><span class="rule"></span> SOFTWARE IN PRACTICE</p><h1 id="title">Keystone<span>.</span></h1><p class="lede">Follow two users competing for one unit, from an authenticated HTTP request through Kafka to a committed analytics window.</p></div>
+  <aside class="record"><p class="eyebrow"><span class="dot"></span> RECORDED PORTFOLIO</p><p>Explore the responses and events from a local run with synthetic data.</p></aside>
 </section>
 <section class="evidence" id="cases" aria-labelledby="cases-title">
   <div><p class="eyebrow">01 / CASE INDEX</p><h2 id="cases-title">Explore a case</h2></div>
-  <div class="evidence-copy"><p class="eyebrow">RATCHET / RESERVATIONS</p><h3>The last unit</h3><p>Two users contend for one unit. Inspect the four requests, their outcomes, and the reservation events reported by Ratchet.</p><a href="trace.html">Open the recorded trace <span aria-hidden="true">↗</span></a><p><a href="trace.html#pipeline">Follow the HTTP responses into Nexa and watch the real run</a></p><p><a href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Reproduce the lab on your computer</a></p></div>
+  <div class="evidence-copy"><p class="eyebrow">RATCHET / RESERVATIONS</p><h3>The last unit</h3><p>Two users contend for one unit. Inspect the four requests, their outcomes, and the reservation events reported by Ratchet.</p><a href="trace.html">Open the recorded trace <span aria-hidden="true">↗</span></a><p><a href="trace.html#pipeline">Follow the HTTP responses into Nexa and watch the real run</a></p><p><a href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Local lab setup and prerequisites</a></p></div>
 </section>
 <section class="evidence"><div><p class="eyebrow">ENGINEERING / AUGUSTO PUGLIANO</p><h2>Inside the systems</h2></div><div class="evidence-copy"><p>I built <a href="https://github.com/apugliano-git/Cypher-Auth-Service">Cypher</a> to authenticate each participant, <a href="https://github.com/apugliano-git/Ratchet-Payments-Engine">Ratchet</a> to enforce capacity and ownership, and <a href="https://github.com/apugliano-git/Nexa-data-engineering-pipeline">Nexa</a> to turn reservation events into deduplicated window metrics.</p><p><a href="https://github.com/apugliano-git/Keystone">Keystone</a> connects these engines in a disposable local lab and presents the recorded evidence here.</p></div></section></main>
 <footer class="mast wrap"><span class="brand">Keystone</span><span>ENGINEERING PORTFOLIO</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>

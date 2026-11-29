@@ -15,19 +15,22 @@ I built the Python integration and the browser walkthrough that connect three of
 | B tries to release A's hold | 403 | No reservation event |
 | A releases the hold | 200 | Hold released |
 
-In a redelivery test, Bronze stored **4 records**, Silver kept **3 unique events**, and Gold counted **2 reservation attempts**. The final candidate produced its committed result in **9 min 48 s** in a separate run. [Verification report](docs/sprints/portfolio-qa/report.md)
+In a redelivery test, Bronze stored **4 records**, Silver kept **3 unique events**, and Gold counted **2 reservation attempts**. The final candidate produced its committed result in **9 min 48 s** in a separate run. [Verification report](docs/sprints/portfolio-qa/report.md) · [GitHub Actions checks](https://github.com/apugliano-git/Keystone/actions/workflows/checks.yml)
 
 ## Read the code
 
+The application and its tests live in `showcase/`. The static walkthrough lives in `showcase/dist/` and opens without a build step. The `docs/sprints/` directory holds verification records. The `pilot/` directory holds a separate development experiment documented in [the pilot report](docs/pilot/report.md).
+
 | Start here | What it demonstrates |
 | --- | --- |
+| [Browser trace](showcase/dist/trace.js) | Inspecting recorded HTTP outcomes and inventory transitions in the browser |
 | [Local lab](showcase/live.py) | Disposable service setup, per-user token renewal, and explicit handling of unknown reservation outcomes |
 | [Nexa bridge](showcase/nexa_bridge.py) and [metric projection](showcase/metrics.py) | Correlating events to a reservation resource and checking a committed window against accepted events |
 | [Regression tests](showcase/tests) | Relay access checks, token expiry, duplicate clicks, and incomplete metric states |
 
 ## Run it
 
-From a checkout, open `showcase/dist/index.html` in a browser for the interactive recorded case. The full local lab uses real engines with synthetic data and requires the reviewed service artifacts. See the [local lab guide](docs/local-live-demo.md) for prerequisites and the current reproduction limit.
+From a checkout, open `showcase/dist/index.html` in a browser for the interactive recorded case. The full lab runs real engines with synthetic data. Reproducing the recorded integration requires the reviewed builds and a Ratchet migration that was local to the run. [Local lab guide](docs/local-live-demo.md)
 
 Run the tests from the repository root with Python 3.12 and Node.js 22. The HTTP tests bind to loopback.
 
@@ -37,7 +40,7 @@ node showcase/tests/test_live_js.cjs
 python3 -B -m unittest discover -s pilot/native
 ```
 
-[Architecture](docs/architecture.md) · [Development procedure](docs/development.md) · [Historical coordination pilot](docs/pilot/report.md)
+[Architecture](docs/architecture.md) · [Development procedure](docs/development.md)
 
 ## Author
 

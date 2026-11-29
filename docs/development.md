@@ -43,6 +43,14 @@ On interruption: read `docs/pilot/state.json`, the plan and reports; check actua
 
 Wait for completion events or bounded native waits; avoid status polling loops and repeated narration. Forward unchanged findings instead of rewriting them. Human approval remains required before the next product sprint, deployments and scope changes. No dispatcher is implemented in this stage.
 
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for new commits. Group a single purpose in each commit, write a short imperative subject in English, and add a body when the reason or tradeoff needs context. Examples:
+
+- `docs: clarify the recorded reservation workflow`
+- `fix(lab): preserve unknown reservation outcomes`
+- `test(metrics): check the finalization timeout`
+
 ## Measurement
 
 Record requested model/effort, available runtime metadata, wall time by phase, review count, correction rounds, tests, human interventions, escalation reasons and output/evidence size. Token or plan usage is recorded only when supplied by a trustworthy interface; missing is `null`, not zero. Account windows are shared and rounded: their deltas cannot establish per-task model cost. No API-price conversion or claimed token saving without data.
