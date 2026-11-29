@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mirá cómo Nexa procesó un evento repetido de Kafka sin contar la reserva dos veces.">
+<title>Un evento, contado una sola vez · Keystone</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../language.js" defer></script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://keystone-porftfolio.pages.dev/es/redelivery">
+<link rel="alternate" hreflang="en" href="https://keystone-porftfolio.pages.dev/redelivery">
+<link rel="alternate" hreflang="es" href="https://keystone-porftfolio.pages.dev/es/redelivery">
+<link rel="alternate" hreflang="x-default" href="https://keystone-porftfolio.pages.dev/redelivery">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Un evento, contado una sola vez · Keystone">
+<meta property="og:description" content="Mirá cómo Nexa procesó un evento repetido de Kafka sin contar la reserva dos veces.">
+<meta property="og:image" content="https://keystone-porftfolio.pages.dev/es/keystone-preview.png">
+<meta property="og:image:alt" content="Portfolio de ingeniería Keystone y su caso de reservas registrado">
+<meta property="og:url" content="https://keystone-porftfolio.pages.dev/es/redelivery">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="portfolio">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap portfolio-header">
+  <a class="portfolio-brand" href="index.html#cases">← Volver a los casos</a>
+  <nav aria-label="Navegación del caso"><a href="#evidence">Evidencia</a><a class="language-link" href="../redelivery.html" lang="en" hreflang="en">English</a></nav>
+</header>
+<main class="wrap case-content" id="main" tabindex="-1">
+  <section class="case-intro" aria-labelledby="title">
+    <p class="byline">Prueba de reenvío registrada · Datos sintéticos · 28 de noviembre de 2026 (UTC)</p>
+    <h1 id="title">Un evento, contado una sola vez</h1>
+    <p class="lead">En otra ejecución de reservas, envié a Kafka un segundo registro con el mismo ID del evento de creación. Quería comprobar si el reenvío aumentaba el conteo de intentos en Nexa.</p>
+    <p>Esperaba que Bronze guardara el registro extra, que Silver conservara un evento por ID y que Gold mantuviera el total de dos intentos.</p>
+  </section>
+  <section class="portfolio-section" aria-labelledby="stages-title">
+    <h2 id="stages-title">Seguí el evento duplicado</h2>
+    <p>Abrí cada etapa para ver qué conservó del mismo recurso.</p>
+    <div class="request-list">
+      <details name="stages" open>
+        <summary><span>Bronze · Registros originales</span><code>4</code></summary>
+        <div class="request-result"><p>Bronze conservó los cuatro registros de Kafka, incluida la copia reenviada, para poder rastrearlos.</p></div>
+      </details>
+      <details name="stages">
+        <summary><span>Silver · Eventos únicos</span><code>3</code></summary>
+        <div class="request-result"><p>Nexa conservó un evento por ID. Silver guardó una reserva creada, un rechazo por falta de stock y una liberación.</p></div>
+      </details>
+      <details name="stages">
+        <summary><span>Gold · Intentos de reserva</span><code>2</code></summary>
+        <div class="request-result"><p>Gold, en la versión 31, contó la creación de la reserva y el rechazo como dos intentos. Contó la liberación por separado.</p></div>
+      </details>
+    </div>
+    <div class="case-result">
+      <h3>Qué muestran los conteos</h3>
+      <p>Silver deduplicó los cuatro registros de Kafka y conservó tres eventos únicos. Gold usó esos eventos para calcular la métrica de negocio, que cuenta como intento la creación de una reserva o su rechazo por falta de stock.</p>
+    </div>
+  </section>
+  <section class="portfolio-section" id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Verificá el resultado</h2>
+    <ul class="link-list">
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/evidence/redelivery-gold.json">IDs del reenvío y datos de Gold en GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/report.md#real-redelivery-and-timing">Procedimiento de reenvío en GitHub (en inglés) <span aria-hidden="true">↗</span></a></li>
+      <li><a class="action-link" href="https://github.com/apugliano-git/Nexa-data-engineering-pipeline">Código de Nexa en GitHub <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap portfolio-footer"><a href="index.html#cases">Todos los casos</a><a href="trace.html">Caso de reservas <span aria-hidden="true">→</span></a><a href="live.html">Laboratorio local</a></footer>
+</body>
+</html>

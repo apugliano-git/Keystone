@@ -8,7 +8,7 @@ Try the four-step scenario in the browser: A reserves (200), B hits capacity (40
 
 The launcher requires Java 21 with keytool, Python 3.11 or later, Docker, and local images
 `postgres:16`, `redis:7`, and `docker.redpanda.com/redpandadata/redpanda:v24.2.7`.
-A clean checkout of Keystone is sufficient for the static portfolio. The full lab also requires the reviewed upstream artifacts. Ratchet revision cb83df26 lacks the local reservation migration, and the tested Nexa checkout has local changes. The public repositories alone cannot reproduce this exact integration. See [the source identities](sprints/integration/state.json).
+A clean checkout of Keystone is sufficient for the static portfolio. The full lab also requires compatible upstream builds. The current public Nexa revision matches all four runtime modules imported by Keystone during the recorded run. Repeating that run still requires the compatible Ratchet source and reservation migration that were local to the run. See [the current reproducibility review](sprints/professional-portfolio/reproducibility.md) and [the historical source manifest](sprints/integration/state.json).
 
 Use executable Spring Boot JARs from the reviewed Cypher and Ratchet sources and
 the matching Ratchet reservation migration. It never pulls Docker images.
@@ -21,7 +21,7 @@ python3 -B showcase/live.py \
   --migration /path/to/ratchet/infra/migrations/reservation.sql
 ```
 
-Open the printed `/live.html` URL on the same machine. The launcher verifies the real four-step
+Open the printed `/live.html` URL on the same machine. Choose Español to use `/es/live.html` with the same local relay. The launcher verifies the real four-step
 flow before serving the controls on a fresh resource. Press Ctrl+C to stop the
 owned services and containers. Use `--check` for the backend smoke alone. JAR
 hashes and HTTP outcomes are printed without tokens. Do not use existing service

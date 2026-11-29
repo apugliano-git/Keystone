@@ -1,12 +1,12 @@
 # Approved direction — 2026-10-23
 
-Status: standalone showcase and local synthetic lab authorized and implemented. The native-agent pilot is closed. Public hosting is not authorized.
+Status: the owner deployed the static portfolio to Cloudflare Pages. The local synthetic lab remains disposable. Any subsequent deployment requires the owner’s approval. The native-agent pilot is closed.
 
 The user accepted the completed native-agent pilot and adopted its bounded procedure. Experimentation is closed. Sprint 1's no-payment scenario, existing H5 metrics with a 15-minute finalization wait budget, and small Python driver/existing Nexa runtime are conceptually approved in `sprints/001.md`. The owner subsequently authorized a standalone showcase, a real local Cypher/Ratchet lab and, on 2026-11-27, continuing its integration with the completed Nexa capabilities. Source identities are in `sprints/integration/state.json` and the latest runtime checks are in [the portfolio verification report](sprints/portfolio-qa/report.md); the older gate plan in `sprints/001-readiness.md` remains a historical checklist, not an instruction to block that authorized work. No dispatcher or additional technology is requested.
 
 ## Product and users
 
-Keystone is a professional portfolio demonstrating backend and data engineering through a reproducible reservation-to-analytics journey. Visitors and technical interviewers should understand the problem, inspect evidence and reproduce the system.
+Keystone is Augusto Pugliano’s professional portfolio. Its central personal project integrates identity, reservations and analytics. Visitors can inspect recorded evidence without running the services. The local reproduction limits are documented in the [lab guide](local-live-demo.md).
 
 ## Approved delivery order
 
@@ -15,7 +15,7 @@ Keystone is a professional portfolio demonstrating backend and data engineering 
 
 Infrastructure spending must remain zero. Do not rely on expiring paid credits or assume a free hosted backend. Provider terms and limits must be checked before a separately approved deployment. Existing hardware and development-plan usage are separate resource costs.
 
-C#/.NET and Azure are optional, not requirements. Select the smallest appropriate implementation stack after necessary contracts are agreed. No frontend stack or hosting provider is selected yet.
+C#/.NET and Azure are optional, not requirements. Select the smallest appropriate implementation stack after necessary contracts are agreed. The portfolio uses static HTML, CSS and JavaScript on Cloudflare Pages.
 
 ## Component boundaries and readiness
 

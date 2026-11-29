@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Augusto Pugliano, estudiante avanzado de Ingeniería Informática en UADE. Proyectos personales de identidad, reservas, integración de sistemas y análisis de datos.">
+<title>Augusto Pugliano · Portfolio Keystone</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://keystone-porftfolio.pages.dev/es/">
+<link rel="alternate" hreflang="en" href="https://keystone-porftfolio.pages.dev/">
+<link rel="alternate" hreflang="es" href="https://keystone-porftfolio.pages.dev/es/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Augusto Pugliano · Portfolio de Ingeniería Informática">
+<meta property="og:description" content="Estudiante avanzado de UADE. Exploro cómo los sistemas, los datos y la infraestructura responden a necesidades de negocio.">
+<meta property="og:image" content="https://keystone-porftfolio.pages.dev/es/keystone-preview.png">
+<meta property="og:image:alt" content="Portfolio Keystone de Augusto Pugliano con Cypher, Ratchet y Nexa">
+<meta property="og:url" content="https://keystone-porftfolio.pages.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://keystone-porftfolio.pages.dev/">
+<script src="../language.js" defer></script>
+</head>
+<body class="portfolio">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap portfolio-header home-header">
+  <a class="portfolio-brand" href="index.html"><img src="../favicon.svg" width="30" height="30" alt=""> Keystone</a>
+  <nav aria-label="Navegación principal">
+    <a href="#about">Perfil</a><a href="#projects">Proyectos</a><a href="#cases">Casos</a><a href="#contact">Contacto</a>
+    <a class="language-link" href="../index.html" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+<main class="wrap home-content" id="main" tabindex="-1">
+  <section class="portfolio-hero" aria-labelledby="title">
+    <div>
+      <p class="byline">Estudiante avanzado de Ingeniería Informática · UADE</p>
+      <h1 id="title">Augusto Pugliano</h1>
+      <p class="lead">Me interesa entender cómo funcionan los sistemas y cómo la tecnología puede responder a necesidades de negocio. Keystone reúne proyectos personales con los que complemento mi formación y exploro problemas de datos, infraestructura e integración de sistemas.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="#projects">Ver proyectos</a>
+        <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="action-link" href="https://github.com/apugliano-git">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="profile-note" aria-label="Perfil actual">
+      <p class="byline">Buenos Aires, Argentina</p>
+      <p>Busco mi primera oportunidad profesional en tecnología.</p>
+      <a href="#contact">Contacto profesional</a>
+    </aside>
+  </section>
+
+  <section class="portfolio-section" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">Perfil e intereses</h2>
+    <p class="section-lead">Curso cuarto año en UADE. Mi formación abarca software, datos, redes y sistemas, además de gestión de proyectos y evaluación financiera. La complementé con formación en procesos empresariales y gestión de proyectos para consultoría SAP.</p>
+    <dl class="interest-list">
+      <div><dt>Datos y análisis</dt><dd>Usar la información para entender cómo se comportan los sistemas y apoyar decisiones operativas.</dd></div>
+      <div><dt>Tecnología financiera</dt><dd>Explorar cómo el software y los datos se aplican a pagos, servicios financieros y procesos empresariales.</dd></div>
+      <div><dt>Infraestructura tecnológica</dt><dd>Entender las redes, los sistemas operativos y las plataformas detrás de una aplicación. Quiero profundizar en computación en la nube y DevOps.</dd></div>
+      <div><dt>Tecnología y negocios</dt><dd>Relacionar requerimientos y restricciones operativas con el costo, el riesgo y el valor de una solución.</dd></div>
+    </dl>
+  </section>
+
+  <section class="portfolio-section" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Proyectos seleccionados</h2>
+    <p class="section-lead">Tres proyectos personales en los que apliqué lo que iba aprendiendo sobre identidad, transacciones y calidad de datos.</p>
+    <div class="project-list" id="engines">
+      <article id="cypher">
+        <h3>Cypher</h3>
+        <p class="project-subtitle">Identidad y acceso</p>
+        <p>Distintos servicios pueden necesitar identificar a un mismo usuario de forma consistente. Cypher centraliza el registro, el inicio de sesión y la renovación de sesiones. Emite tokens firmados que otros servicios pueden verificar con la clave pública publicada.</p>
+        <p class="tech-list">Java · Spring Boot y Security · PostgreSQL · Redis · JWT y JWKS · Docker</p>
+        <details>
+          <summary>Decisiones y verificación</summary>
+          <p>Cypher firma los JWT con RS256, rota los tokens de renovación y usa Redis para limitar intentos. PostgreSQL guarda datos de identidad y sesión. Las pruebas documentadas cubren validación de tokens, renovación concurrente y recuperación. Es un proyecto de autenticación local con un contrato JWT/JWKS definido.</p>
+          <a href="https://github.com/apugliano-git/Cypher-Auth-Service/blob/main/docs/security/identity-contract.md">Contrato de identidad y límites en GitHub (en inglés) <span aria-hidden="true">↗</span></a>
+        </details>
+        <a class="action-link" href="https://github.com/apugliano-git/Cypher-Auth-Service">Código de Cypher en GitHub <span aria-hidden="true">↗</span></a>
+      </article>
+      <article id="ratchet">
+        <h3>Ratchet</h3>
+        <p class="project-subtitle">Reservas y consistencia de las operaciones</p>
+        <p>Un sistema de reservas tiene que mantener el inventario correcto cuando varias solicitudes compiten por un stock limitado. Ratchet crea reservas temporales, las vence o las libera. Verifica quién es su titular y registra los eventos para publicarlos después.</p>
+        <p class="tech-list">Java · Spring Boot · PostgreSQL · Redis · Kafka / Redpanda · Docker</p>
+        <details>
+          <summary>Decisiones y verificación</summary>
+          <p>El bloqueo optimista y los reintentos limitados protegen las actualizaciones de stock. El outbox transaccional guarda el evento junto con el cambio de estado antes de publicarlo. El repositorio incluye pruebas de concurrencia e integración y un prototipo de webhook de Mercado Pago. El caso de Keystone usa reservas con datos sintéticos.</p>
+          <a href="https://github.com/apugliano-git/Ratchet-Payments-Engine#start-here">Pruebas de concurrencia y outbox en GitHub (en inglés) <span aria-hidden="true">↗</span></a>
+        </details>
+        <div class="project-links"><a class="action-link" href="https://github.com/apugliano-git/Ratchet-Payments-Engine">Código de Ratchet en GitHub <span aria-hidden="true">↗</span></a><a href="trace.html">Explorá la traza de reservas</a></div>
+      </article>
+      <article id="nexa">
+        <h3>Nexa</h3>
+        <p class="project-subtitle">Procesamiento y análisis de datos</p>
+        <p>Los eventos de reserva pueden ayudar a entender dónde se rechazan solicitudes. Nexa conserva los registros originales, valida y deduplica eventos y genera métricas por período, como intentos de reserva y rechazos por falta de disponibilidad.</p>
+        <p class="tech-list">Python · Spark Structured Streaming · Kafka / Redpanda · Delta Lake · SQL · Docker</p>
+        <details>
+          <summary>Decisiones y verificación</summary>
+          <p>Bronze conserva la entrada, Silver mantiene los eventos aceptados y pone los inválidos en cuarentena, y Gold expone métricas agregadas. Los checkpoints guardan el progreso y las marcas de agua determinan cuándo pueden cerrarse las ventanas. El repositorio documenta una prueba sintética de Kafka a Gold.</p>
+          <a href="https://github.com/apugliano-git/Nexa-data-engineering-pipeline/blob/main/docs/running-nexa.md">Guía del pipeline y sus pruebas en GitHub (en inglés) <span aria-hidden="true">↗</span></a>
+        </details>
+        <div class="project-links"><a class="action-link" href="https://github.com/apugliano-git/Nexa-data-engineering-pipeline">Código de Nexa en GitHub <span aria-hidden="true">↗</span></a><a href="redelivery.html">Explorá el caso del evento duplicado</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="portfolio-section" id="integration" aria-labelledby="integration-title">
+    <h2 id="integration-title">Keystone como integración</h2>
+    <p class="section-lead">Keystone es el nombre de este portfolio y del laboratorio que conecta los tres proyectos. Los integré para seguir una reserva desde el inicio de sesión hasta una métrica guardada y ver de qué se ocupa cada sistema.</p>
+    <figure class="architecture">
+      <figcaption>De la identidad del usuario a una ventana de análisis</figcaption>
+      <ol class="system-flow">
+        <li><h3>Iniciar sesión</h3><p>El navegador envía la acción al servidor local de Keystone. Keystone se autentica con <strong>Cypher</strong> y recibe un JWT firmado.</p><small>PostgreSQL · Redis</small></li>
+        <li><h3>Solicitar una reserva</h3><p>Keystone envía el JWT con la solicitud a <strong>Ratchet</strong>. Ratchet lo verifica con las claves públicas de Cypher y comprueba el stock y la titularidad de la reserva.</p><small>PostgreSQL · Redis</small></li>
+        <li><h3>Publicar el evento</h3><p>Ratchet registra el evento en su outbox. El publicador envía los eventos de reserva a <strong>Redpanda</strong> por el protocolo Kafka.</p><small>Outbox transaccional · Kafka</small></li>
+        <li><h3>Consultar las métricas</h3><p><strong>Nexa</strong> lee los eventos, los valida y deduplica, y guarda métricas por ventana temporal.</p><small>Spark · Delta Lake · SQL</small></li>
+      </ol>
+    </figure>
+    <div class="project-links">
+      <a class="action-link" href="https://github.com/apugliano-git/Keystone">Código de Keystone en GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Requisitos del laboratorio local (en inglés) <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="portfolio-section" id="cases" aria-labelledby="cases-title">
+    <h2 id="cases-title">Explorá un caso</h2>
+    <p class="section-lead">Los dos recorridos usan resultados registrados en el laboratorio local con datos sintéticos. Las interacciones de la web permiten consultar esa evidencia.</p>
+    <article class="case-row">
+      <div><h3>La última unidad</h3><p>Mirá cómo Ratchet controla el stock y quién puede liberar una reserva. Después seguí los eventos hasta Nexa.</p></div>
+      <a class="action-link" href="trace.html">Abrir el caso de reservas <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="case-row">
+      <div><h3>Un evento, contado una sola vez</h3><p>Mirá qué pasó cuando se envió dos veces a Kafka el mismo evento de reserva.</p></div>
+      <a class="action-link" href="redelivery.html">Abrir el caso del evento duplicado <span aria-hidden="true">→</span></a>
+    </article>
+  </section>
+
+  <section class="portfolio-section" id="capabilities" aria-labelledby="capabilities-title">
+    <h2 id="capabilities-title">Lo que demuestra el trabajo</h2>
+    <dl class="interest-list">
+      <div><dt>Analizar restricciones</dt><dd>El caso de reservas distingue entre el stock disponible y el permiso para liberar una reserva.</dd></div>
+      <div><dt>Integrar sistemas</dt><dd>El laboratorio sigue una solicitud entre sistemas con responsabilidades de identidad, reservas y procesamiento de datos.</dd></div>
+      <div><dt>Comprobar la calidad de los datos</dt><dd>El caso de reenvío compara registros originales, eventos únicos y conteos de negocio.</dd></div>
+      <div><dt>Validar y documentar</dt><dd>La evidencia vincula las respuestas esperadas con los resultados observados, los offsets, las métricas guardadas y los límites de reproducción.</dd></div>
+    </dl>
+  </section>
+
+  <section class="portfolio-section contact-section" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contacto</h2>
+    <p><strong>Augusto Pugliano</strong> · Buenos Aires, Argentina</p>
+    <p>Busco mi primera experiencia profesional en tecnología, en un equipo donde pueda aportar, asumir responsabilidades y aprender de profesionales con experiencia.</p>
+    <div class="project-links">
+      <a class="primary-action" href="mailto:apug2004@gmail.com">Enviar un correo</a>
+      <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">Contactar por LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="action-link" href="https://github.com/apugliano-git">Ver perfil en GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap portfolio-footer"><span>Augusto Pugliano · Keystone</span><a href="index.html">Volver arriba</a></footer>
+</body>
+</html>

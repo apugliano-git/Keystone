@@ -12,7 +12,7 @@ query.addEventListener('input', () => {
     if (!event.hidden) matches++;
   }
   status.textContent = matches
-    ? `${matches} of ${events.length} recorded events`
-    : 'No recorded events match.';
+    ? status.dataset.count.replace('{count}', matches).replace('{total}', events.length)
+    : status.dataset.empty;
 });
 filter.hidden = false;

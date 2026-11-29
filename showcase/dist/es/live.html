@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Probá la secuencia de reservas con los servicios locales de Cypher y Ratchet y consultá las métricas de Nexa.">
+<title>Reservas en el laboratorio local · Keystone</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../live.js" defer></script>
+<script src="../language.js" defer></script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://keystone-porftfolio.pages.dev/es/live">
+<link rel="alternate" hreflang="en" href="https://keystone-porftfolio.pages.dev/live">
+<link rel="alternate" hreflang="es" href="https://keystone-porftfolio.pages.dev/es/live">
+<link rel="alternate" hreflang="x-default" href="https://keystone-porftfolio.pages.dev/live">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Reservas en el laboratorio local · Keystone">
+<meta property="og:description" content="Probá la secuencia de reservas con los servicios locales de Cypher y Ratchet y consultá las métricas de Nexa.">
+<meta property="og:image" content="https://keystone-porftfolio.pages.dev/es/keystone-preview.png">
+<meta property="og:image:alt" content="Portfolio de ingeniería Keystone y su caso de reservas registrado">
+<meta property="og:url" content="https://keystone-porftfolio.pages.dev/es/live">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="portfolio">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap portfolio-header">
+  <a class="portfolio-brand" href="index.html#cases">← Volver a los casos</a>
+  <nav aria-label="Navegación del laboratorio"><a href="trace.html">Ejecución registrada</a><a class="language-link" href="../live.html" lang="en" hreflang="en">English</a></nav>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="case-intro" aria-labelledby="title">
+  <p class="byline">Laboratorio local en vivo · Datos sintéticos</p>
+  <h1 id="title">Probá la secuencia de reservas</h1>
+  <p class="lead">Elegí un usuario y enviá una solicitud. Cypher autentica al usuario y Ratchet decide el resultado.</p>
+  <p>Empezá con una unidad disponible. Reservá como A, intentá reservar y liberar como B y, por último, liberá como A. Los estados HTTP esperados son <code>200 → 409 → 403 → 200</code>.</p>
+</section>
+<section class="case" aria-labelledby="console-title">
+  <header class="section-head"><h2 id="console-title">Enviá una solicitud</h2></header>
+  <div class="workspace">
+    <form id="controls" class="lab-controls">
+      <p>Recurso actual · <code id="resource-id">Esperando al laboratorio local</code></p><label for="actor">Usuario de la solicitud</label>
+      <select id="actor" disabled><option value="A">Usuario A</option><option value="B">Usuario B</option></select>
+      <div class="steps">
+        <button type="button" data-action="reserve" disabled>Reservar una unidad</button>
+        <button type="button" data-action="release" disabled>Liberar la reserva actual</button>
+        <button type="button" data-action="reset" disabled>Preparar un recurso nuevo</button>
+      </div>
+    </form>
+    <article class="result" aria-labelledby="response-title">
+      <h3 id="response-title">Respuestas de los servicios</h3>
+      <p id="lab-status" role="status">Abrí esta página desde el servidor del laboratorio local para enviar solicitudes.</p>
+      <p><a href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Configuración del laboratorio local en GitHub (en inglés)</a></p>
+      <ol id="lab-history" class="lab-history" reversed aria-label="Respuestas, de la más reciente a la más antigua"></ol>
+    </article>
+  </div>
+</section>
+<section class="case" aria-labelledby="metrics-title">
+<header class="section-head"><h2 id="metrics-title">Consultá las métricas</h2><button type="button" id="refresh-metrics" disabled>Actualizar métricas</button></header>
+<p>Con Nexa habilitado, esta sección sigue al recurso actual desde el broker hasta la ventana confirmada de Gold. Dejá la página abierta hasta 15 minutos. Las reservas auxiliares de otro recurso hacen avanzar el tiempo de los eventos y quedan fuera de estos totales.</p>
+<p id="metrics-status" role="status">Todavía no se consultaron las métricas.</p>
+<p id="metrics-summary"></p>
+<div class="request-list">
+  <details id="metrics-details" hidden>
+    <summary><span>Inspeccionar los datos confirmados</span></summary>
+    <pre id="metrics-result" class="metrics-output" aria-label="Métricas confirmadas de Nexa"></pre>
+  </details>
+</div>
+</section>
+</main>
+<footer class="wrap portfolio-footer"><a href="index.html#cases">Todos los casos</a><a href="redelivery.html">Caso del evento duplicado <span aria-hidden="true">→</span></a></footer>
+</body>
+</html>

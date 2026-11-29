@@ -7,21 +7,37 @@
 <title>The last unit · Keystone</title>
 <link rel="stylesheet" href="style.css">
 <script src="trace.js" defer></script>
+<script src="language.js" defer></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://keystone-porftfolio.pages.dev/trace">
+<link rel="alternate" hreflang="en" href="https://keystone-porftfolio.pages.dev/trace">
+<link rel="alternate" hreflang="es" href="https://keystone-porftfolio.pages.dev/es/trace">
+<link rel="alternate" hreflang="x-default" href="https://keystone-porftfolio.pages.dev/trace">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The last unit · Keystone">
+<meta property="og:description" content="Follow four recorded reservation requests from the Ratchet HTTP response to committed Nexa metrics.">
+<meta property="og:image" content="https://keystone-porftfolio.pages.dev/keystone-preview.png">
+<meta property="og:image:alt" content="Keystone engineering portfolio and its recorded reservation case">
+<meta property="og:url" content="https://keystone-porftfolio.pages.dev/trace">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap portfolio-header">
   <a class="portfolio-brand" href="index.html#cases">← Back to cases</a>
-  <nav aria-label="Case navigation"><a href="#evidence">Evidence</a></nav>
+  <nav aria-label="Case navigation"><a href="#evidence">Evidence</a><a class="language-link" href="es/trace.html" lang="es" hreflang="es">Español</a></nav>
 </header>
 <main class="wrap case-content" id="main" tabindex="-1">
   <section class="case-intro" aria-labelledby="title">
     <p class="byline">Recorded local run · Synthetic data · November 28, 2026 UTC</p>
     <h1 id="title">The last unit</h1>
-    <p class="lead">Two users compete for one unit. Open a step to see Ratchet’s response, the effect on stock and the corresponding event.</p>
+    <p class="lead">Four consecutive requests test what happens when two users want the only available unit. Cypher authenticates each user and Ratchet applies the stock and ownership rules.</p>
+    <p>Once A holds the unit, B should be unable to reserve it or release A’s hold. When A releases it, one unit should be available again.</p>
   </section>
   <section class="portfolio-section" aria-labelledby="steps-title">
     <h2 id="steps-title">Follow the requests</h2>
+    <p>Open each step to see the observed HTTP status, the change in available stock and any event recorded for that request.</p>
     <div class="request-list">
       <details name="requests" open>
         <summary data-step="0"><span>A reserves the unit</span><code>200</code></summary>
@@ -59,7 +75,7 @@
     <div class="event-filter" hidden>
       <label for="event-query">Filter by type, offset or event ID</label>
       <input type="search" id="event-query" placeholder="Try rejected or offset 3" aria-controls="events">
-      <p role="status">3 of 3 recorded events</p>
+      <p role="status" data-count="{count} of {total} recorded events" data-empty="No recorded events match.">3 of 3 recorded events</p>
     </div>
     <ul class="event-list" id="events">
       <li><span>Offset 3</span><strong>RESERVATION_HOLD_CREATED</strong><code>71fe8038-06fe-4141-85df-c7e06038bfeb</code></li>
@@ -68,7 +84,8 @@
     </ul>
     <div class="case-result">
       <h3>What Nexa counted</h3>
-      <p>Gold counted two attempts, including one capacity rejection, for a 50% rejection rate. The lab first observed the matching committed window after <strong>9 min 48 s</strong>. The pressure rule requires at least 20 attempts.</p>
+      <p>Gold counted one hold creation and one capacity rejection as two attempts. It counted the successful release separately. The denied release left stock unchanged and produced no event in this trace.</p>
+      <p>The lab first observed the matching committed Gold window after <strong>9 min 48 s</strong>. The rejection rate was 50%. The availability-pressure rule stayed off because it requires at least 20 attempts.</p>
     </div>
   </section>
   <section class="portfolio-section" aria-labelledby="video-title">
@@ -85,6 +102,6 @@
     </ul>
   </section>
 </main>
-<footer class="wrap portfolio-footer"><a href="index.html#cases">All cases</a><a href="redelivery.html">Duplicate event case →</a></footer>
+<footer class="wrap portfolio-footer"><a href="index.html#cases">All cases</a><a href="redelivery.html">Duplicate event case <span aria-hidden="true">→</span></a><a href="live.html">Local lab</a></footer>
 </body>
 </html>

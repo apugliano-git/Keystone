@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seguí cuatro solicitudes de reserva registradas, desde la respuesta HTTP de Ratchet hasta las métricas de Nexa.">
+<title>La última unidad · Keystone</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../trace.js" defer></script>
+<script src="../language.js" defer></script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://keystone-porftfolio.pages.dev/es/trace">
+<link rel="alternate" hreflang="en" href="https://keystone-porftfolio.pages.dev/trace">
+<link rel="alternate" hreflang="es" href="https://keystone-porftfolio.pages.dev/es/trace">
+<link rel="alternate" hreflang="x-default" href="https://keystone-porftfolio.pages.dev/trace">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="La última unidad · Keystone">
+<meta property="og:description" content="Seguí cuatro solicitudes de reserva registradas, desde la respuesta HTTP de Ratchet hasta las métricas de Nexa.">
+<meta property="og:image" content="https://keystone-porftfolio.pages.dev/es/keystone-preview.png">
+<meta property="og:image:alt" content="Portfolio de ingeniería Keystone y su caso de reservas registrado">
+<meta property="og:url" content="https://keystone-porftfolio.pages.dev/es/trace">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="portfolio">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap portfolio-header">
+  <a class="portfolio-brand" href="index.html#cases">← Volver a los casos</a>
+  <nav aria-label="Navegación del caso"><a href="#evidence">Evidencia</a><a class="language-link" href="../trace.html" lang="en" hreflang="en">English</a></nav>
+</header>
+<main class="wrap case-content" id="main" tabindex="-1">
+  <section class="case-intro" aria-labelledby="title">
+    <p class="byline">Ejecución local registrada · Datos sintéticos · 28 de noviembre de 2026 (UTC)</p>
+    <h1 id="title">La última unidad</h1>
+    <p class="lead">Cuatro solicitudes consecutivas ponen a prueba qué pasa cuando dos usuarios quieren la única unidad disponible. Cypher autentica a cada usuario y Ratchet aplica las reglas de stock y de titularidad de la reserva.</p>
+    <p>Una vez que A reserva la unidad, B no debería poder reservarla ni liberar la reserva de A. Cuando A la libera, debería volver a quedar una unidad disponible.</p>
+  </section>
+  <section class="portfolio-section" aria-labelledby="steps-title">
+    <h2 id="steps-title">Seguí las solicitudes</h2>
+    <p>Abrí cada paso para ver el estado HTTP observado, cómo cambió el stock disponible y si la solicitud generó un evento.</p>
+    <div class="request-list">
+      <details name="requests" open>
+        <summary data-step="0"><span>A reserva la unidad</span><code>200</code></summary>
+        <div class="request-result">
+          <p>Ratchet acepta la solicitud de A y retiene la última unidad.</p>
+          <dl><div><dt>Unidades disponibles</dt><dd>1 → 0</dd></div><div><dt>Evento registrado</dt><dd>Reserva creada · offset 3</dd></div></dl>
+        </div>
+      </details>
+      <details name="requests">
+        <summary data-step="1"><span>B intenta reservarla</span><code class="warn">409</code></summary>
+        <div class="request-result">
+          <p>Ratchet rechaza la solicitud porque A todavía tiene reservada la única unidad. Código de respuesta <code>INSUFFICIENT_AVAILABILITY</code>.</p>
+          <dl><div><dt>Unidades disponibles</dt><dd>0 → 0</dd></div><div><dt>Evento registrado</dt><dd>Reserva rechazada · offset 4</dd></div></dl>
+        </div>
+      </details>
+      <details name="requests">
+        <summary data-step="2"><span>B intenta liberar la reserva de A</span><code class="warn">403</code></summary>
+        <div class="request-result">
+          <p>Ratchet identifica a B y le deniega la liberación porque la reserva pertenece a A.</p>
+          <dl><div><dt>Unidades disponibles</dt><dd>0 → 0</dd></div><div><dt>Evento registrado</dt><dd>Ninguno</dd></div></dl>
+        </div>
+      </details>
+      <details name="requests">
+        <summary data-step="3"><span>A libera la reserva</span><code>200</code></summary>
+        <div class="request-result">
+          <p>Ratchet acepta la solicitud de quien hizo la reserva y deja la unidad disponible.</p>
+          <dl><div><dt>Unidades disponibles</dt><dd>0 → 1</dd></div><div><dt>Evento registrado</dt><dd>Reserva liberada · offset 5</dd></div></dl>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="portfolio-section" id="pipeline" aria-labelledby="pipeline-title">
+    <h2 id="pipeline-title">Buscá los eventos registrados</h2>
+    <p>Los tres eventos corresponden al mismo recurso y a la misma partición de Kafka. La búsqueda filtra esta ejecución en tu navegador.</p>
+    <div class="event-filter" hidden>
+      <label for="event-query">Filtrá por tipo, offset o ID del evento</label>
+      <input type="search" id="event-query" placeholder="Probá rejected u offset 3" aria-controls="events">
+      <p role="status" data-count="{count} de {total} eventos registrados" data-empty="No hay eventos que coincidan.">3 de 3 eventos registrados</p>
+    </div>
+    <ul class="event-list" id="events">
+      <li><span>Offset 3</span><strong>RESERVATION_HOLD_CREATED</strong><code>71fe8038-06fe-4141-85df-c7e06038bfeb</code></li>
+      <li><span>Offset 4</span><strong>RESERVATION_REJECTED</strong><code>43fa360d-f2e4-49c4-a35f-740e697a1450</code></li>
+      <li><span>Offset 5</span><strong>RESERVATION_RELEASED</strong><code>7da223bd-560d-42c1-bc5a-c4a6b13ff367</code></li>
+    </ul>
+    <div class="case-result">
+      <h3>Qué contó Nexa</h3>
+      <p>Gold contó la creación de una reserva y el rechazo por falta de stock como dos intentos. Registró por separado la liberación exitosa. La liberación denegada dejó el stock igual y no produjo ningún evento en esta traza.</p>
+      <p>El laboratorio observó por primera vez la ventana confirmada de Gold con esos conteos después de <strong>9 min 48 s</strong>. La tasa de rechazo fue del 50 %. La regla de presión de disponibilidad quedó inactiva porque exige al menos 20 intentos.</p>
+    </div>
+  </section>
+  <section class="portfolio-section" aria-labelledby="video-title">
+    <h2 id="video-title">Mirá la ejecución del laboratorio</h2>
+    <p>Una grabación de nueve segundos muestra las mismas cuatro solicitudes en otra ejecución de los servicios locales.</p>
+    <video controls playsinline preload="metadata" poster="../reservation-demo.jpg" aria-label="Grabación de los cuatro pasos de reserva en local" src="../reservation-demo.webm"></video>
+  </section>
+  <section class="portfolio-section" id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Verificá el resultado</h2>
+    <ul class="link-list">
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/evidence/candidate-timing.json">Respuestas HTTP y tiempos en GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/evidence/candidate-gold.json">IDs de eventos y datos de Gold en GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a class="action-link" href="https://github.com/apugliano-git/Keystone/blob/main/docs/sprints/portfolio-qa/report.md">Informe de verificación en GitHub (en inglés) <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap portfolio-footer"><a href="index.html#cases">Todos los casos</a><a href="redelivery.html">Caso del evento duplicado <span aria-hidden="true">→</span></a><a href="live.html">Laboratorio local</a></footer>
+</body>
+</html>

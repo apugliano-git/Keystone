@@ -6,18 +6,33 @@
 <meta name="description" content="See how Nexa handled a repeated Kafka event without counting the reservation twice.">
 <title>One event, counted once · Keystone</title>
 <link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://keystone-porftfolio.pages.dev/redelivery">
+<link rel="alternate" hreflang="en" href="https://keystone-porftfolio.pages.dev/redelivery">
+<link rel="alternate" hreflang="es" href="https://keystone-porftfolio.pages.dev/es/redelivery">
+<link rel="alternate" hreflang="x-default" href="https://keystone-porftfolio.pages.dev/redelivery">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="One event, counted once · Keystone">
+<meta property="og:description" content="See how Nexa handled a repeated Kafka event without counting the reservation twice.">
+<meta property="og:image" content="https://keystone-porftfolio.pages.dev/keystone-preview.png">
+<meta property="og:image:alt" content="Keystone engineering portfolio and its recorded reservation case">
+<meta property="og:url" content="https://keystone-porftfolio.pages.dev/redelivery">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap portfolio-header">
   <a class="portfolio-brand" href="index.html#cases">← Back to cases</a>
-  <nav aria-label="Case navigation"><a href="#evidence">Evidence</a></nav>
+  <nav aria-label="Case navigation"><a href="#evidence">Evidence</a><a class="language-link" href="es/redelivery.html" lang="es" hreflang="es">Español</a></nav>
 </header>
 <main class="wrap case-content" id="main" tabindex="-1">
   <section class="case-intro" aria-labelledby="title">
     <p class="byline">Recorded redelivery test · Synthetic data · November 28, 2026 UTC</p>
     <h1 id="title">One event, counted once</h1>
-    <p class="lead">I sent a copy of the hold-creation event back to Kafka to check whether Nexa would inflate the reservation metrics.</p>
+    <p class="lead">In a separate reservation run, I sent a second Kafka record with the same hold-creation event ID to check whether Nexa would inflate the reservation metrics.</p>
+    <p>I expected Bronze to retain the extra record, Silver to keep one event per ID and Gold to keep the attempt count at two.</p>
   </section>
   <section class="portfolio-section" aria-labelledby="stages-title">
     <h2 id="stages-title">Follow the duplicate</h2>
@@ -33,8 +48,12 @@
       </details>
       <details name="stages">
         <summary><span>Gold · Reservation attempts</span><code>2</code></summary>
-        <div class="request-result"><p>Gold version 31 counted one creation and one rejection. Release is a separate outcome. The source event count stayed at three after redelivery.</p></div>
+        <div class="request-result"><p>Gold version 31 counted one creation and one rejection as two attempts. It counted the release separately.</p></div>
       </details>
+    </div>
+    <div class="case-result">
+      <h3>What the counts show</h3>
+      <p>Four broker records became three unique events in Silver. Gold used those unique events to calculate the business metric, which defines an attempt as a hold creation or a capacity rejection.</p>
     </div>
   </section>
   <section class="portfolio-section" id="evidence" aria-labelledby="evidence-title">
@@ -46,6 +65,6 @@
     </ul>
   </section>
 </main>
-<footer class="wrap portfolio-footer"><a href="index.html#cases">All cases</a><a href="trace.html">Reservation case →</a></footer>
+<footer class="wrap portfolio-footer"><a href="index.html#cases">All cases</a><a href="trace.html">Reservation case <span aria-hidden="true">→</span></a><a href="live.html">Local lab</a></footer>
 </body>
 </html>

@@ -3,13 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run the reservation sequence against the local Cypher and Ratchet services and inspect Nexa metrics.">
 <title>Live reservations · Keystone</title>
 <link rel="stylesheet" href="style.css">
 <script src="live.js" defer></script>
+<script src="language.js" defer></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://keystone-porftfolio.pages.dev/live">
+<link rel="alternate" hreflang="en" href="https://keystone-porftfolio.pages.dev/live">
+<link rel="alternate" hreflang="es" href="https://keystone-porftfolio.pages.dev/es/live">
+<link rel="alternate" hreflang="x-default" href="https://keystone-porftfolio.pages.dev/live">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Live reservations · Keystone">
+<meta property="og:description" content="Run the reservation sequence against the local Cypher and Ratchet services and inspect Nexa metrics.">
+<meta property="og:image" content="https://keystone-porftfolio.pages.dev/keystone-preview.png">
+<meta property="og:image:alt" content="Keystone engineering portfolio and its recorded reservation case">
+<meta property="og:url" content="https://keystone-porftfolio.pages.dev/live">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap portfolio-header"><a class="portfolio-brand" href="index.html#cases">← Back to cases</a><nav aria-label="Lab navigation"><a href="trace.html">Recorded run</a></nav></header>
+<header class="wrap portfolio-header">
+  <a class="portfolio-brand" href="index.html#cases">← Back to cases</a>
+  <nav aria-label="Lab navigation"><a href="trace.html">Recorded run</a><a class="language-link" href="es/live.html" lang="es" hreflang="es">Español</a></nav>
+</header>
 <main class="wrap" id="main" tabindex="-1">
 <section class="case-intro" aria-labelledby="title">
   <p class="byline">Live local lab · Synthetic data</p>
@@ -22,11 +40,11 @@
   <div class="workspace">
     <form id="controls" class="lab-controls">
       <p>Current resource · <code id="resource-id">Waiting for local lab</code></p><label for="actor">Act as</label>
-      <select id="actor"><option value="A">User A</option><option value="B">User B</option></select>
+      <select id="actor" disabled><option value="A">User A</option><option value="B">User B</option></select>
       <div class="steps">
-        <button type="button" data-action="reserve" disabled><span class="index">01</span><span>Reserve a unit</span><span class="outcome">↗</span></button>
-        <button type="button" data-action="release" disabled><span class="index">02</span><span>Release the current hold</span><span class="outcome">↗</span></button>
-        <button type="button" data-action="reset" disabled><span class="index">03</span><span>Prepare a fresh resource</span><span class="outcome">↗</span></button>
+        <button type="button" data-action="reserve" disabled>Reserve a unit</button>
+        <button type="button" data-action="release" disabled>Release the current hold</button>
+        <button type="button" data-action="reset" disabled>Prepare a fresh resource</button>
       </div>
     </form>
     <article class="result" aria-labelledby="response-title">
@@ -38,7 +56,7 @@
   </div>
 </section>
 <section class="case" aria-labelledby="metrics-title">
-<header class="section-head"><h2 id="metrics-title">Check the metrics</h2><button type="button" id="refresh-metrics">Refresh pipeline</button></header>
+<header class="section-head"><h2 id="metrics-title">Check the metrics</h2><button type="button" id="refresh-metrics" disabled>Refresh pipeline</button></header>
 <p>When Nexa is enabled, this section tracks the current resource from the broker to the committed Gold window. Leave the page open for up to 15 minutes. Auxiliary reservations on a different resource advance event time and stay outside these totals.</p>
 <p id="metrics-status" role="status">Pipeline has not been checked yet.</p>
 <p id="metrics-summary"></p>
@@ -50,5 +68,6 @@
 </div>
 </section>
 </main>
+<footer class="wrap portfolio-footer"><a href="index.html#cases">All cases</a><a href="redelivery.html">Duplicate event case <span aria-hidden="true">→</span></a></footer>
 </body>
 </html>

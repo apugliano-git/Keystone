@@ -5,7 +5,7 @@ const {test} = require('node:test');
 const vm = require('node:vm');
 const source = readFileSync(join(__dirname, '../dist/live.js'), 'utf8');
 
-function page(fetch, protocol = 'http:') {
+function page(fetch, {protocol = 'http:', lang = 'en'} = {}) {
   const element = (action) => ({
     dataset: {action}, disabled: true, textContent: '', value: 'A', listeners: {}, items: [],
     addEventListener(name, callback) { this.listeners[name] = callback; },
@@ -14,7 +14,7 @@ function page(fetch, protocol = 'http:') {
   const ids = Object.fromEntries(['actor', 'lab-status', 'lab-history', 'metrics-status', 'metrics-result', 'metrics-summary', 'metrics-details', 'refresh-metrics', 'resource-id'].map(id => [id, element()]));
   const buttons = ['reserve', 'release', 'reset'].map(element);
   const storage = new Map();
-  const context = {sessionStorage: {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key)}, document: {getElementById: id => ids[id], querySelectorAll: () => buttons, createElement: () => element()},
+  const context = {sessionStorage: {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key)}, document: {documentElement: {lang}, getElementById: id => ids[id], querySelectorAll: () => buttons, createElement: () => element()},
     location: {protocol, hostname: '127.0.0.1'}, fetch, setTimeout: () => 1, clearTimeout() {}};
   vm.runInNewContext(source, context);
   return {ids, buttons};
@@ -85,4 +85,17 @@ test('lost operation response cannot display a finalized result', async () => {
   await settle();
   assert.match(ui.ids['metrics-status'].textContent, /unknown/i);
   assert.equal(ui.ids['metrics-result'].textContent, '');
+});
+
+test('Spanish lab translates known responses and keeps service codes', async () => {
+  const ui = page(async path => {
+    if (path === '/lab/state') return response(ready);
+    if (path === '/lab/metrics') return response({state: 'pending', message: 'Waiting for committed Nexa results.', bronze_records: 1});
+    return response({service: 'Ratchet', status: 409, code: 'INSUFFICIENT_AVAILABILITY', message: 'Ratchet protected capacity. The requested unit was unavailable.'});
+  }, {lang: 'es'});
+  await settle();
+  assert.match(ui.ids['metrics-status'].textContent, /Pendiente · Esperando/);
+  assert.equal(ui.ids['metrics-summary'].textContent, 'Registros en Bronze: 1');
+  await ui.buttons[0].listeners.click();
+  assert.equal(ui.ids['lab-history'].items[0].textContent, 'Usuario A · reservar — Ratchet · HTTP 409 · INSUFFICIENT_AVAILABILITY — Ratchet rechazó la solicitud porque no había unidades disponibles.');
 });

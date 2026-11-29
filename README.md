@@ -30,7 +30,9 @@ The application and its tests live in `showcase/`. The static walkthrough lives 
 
 ## Run it
 
-From a checkout, open `showcase/dist/index.html` in a browser to explore the recorded reservation trace and the duplicate-event case. The full lab runs real engines with synthetic data. Reproducing the recorded integration requires the reviewed builds and a Ratchet migration that was local to the run. [Local lab guide](docs/local-live-demo.md)
+[Current public portfolio](https://keystone-porftfolio.pages.dev/) · [Bilingual redesign and release notes](docs/sprints/professional-portfolio/release.md)
+
+From a checkout, open `showcase/dist/index.html` in a browser to explore the recorded reservation trace and the duplicate-event case. The portfolio, cases and lab interface are available in English and Spanish. The full lab runs real engines with synthetic data. Reproducing the recorded integration requires the reviewed builds and a Ratchet migration that was local to the run. [Local lab guide](docs/local-live-demo.md)
 
 Run the tests from the repository root with Python 3.12 and Node.js 22. The HTTP tests bind to loopback.
 
@@ -44,6 +46,6 @@ python3 -B -m unittest discover -s pilot/native
 
 ## Author
 
-Augusto Pugliano · Computer Engineering student at UADE · [LinkedIn](https://www.linkedin.com/in/augusto-pugliano/)
+Augusto Pugliano · Advanced Computer Engineering student at UADE · [LinkedIn](https://www.linkedin.com/in/augusto-pugliano/)
 
 [MIT License](LICENSE)
