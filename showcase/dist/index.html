@@ -42,7 +42,7 @@
     <aside class="profile-note" aria-label="Location and links">
       <p>City of Buenos Aires <small>Argentina</small></p>
       <div class="hero-actions">
-        <a class="primary-action" href="#projects">Explore projects</a>
+        <a class="primary-action" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
         <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="action-link" href="https://github.com/apugliano-git">GitHub <span aria-hidden="true">↗</span></a>
       </div>
@@ -109,11 +109,34 @@
     <figure class="architecture">
       <figcaption>From sign-in to reservation metrics</figcaption>
       <ol class="system-flow" role="list">
-        <li><span class="flow-index" aria-hidden="true">01</span><h3>Sign in</h3><p>The browser sends a request to the local Keystone server. Keystone signs in with <strong>Cypher</strong> and receives a signed token (JWT).</p><small>PostgreSQL · Redis</small></li>
-        <li><span class="flow-index" aria-hidden="true">02</span><h3>Request a reservation</h3><p>Keystone sends the JWT with the request to <strong>Ratchet</strong>. Ratchet verifies it with Cypher’s public keys and checks stock and ownership.</p><small>PostgreSQL · Redis</small></li>
-        <li><span class="flow-index" aria-hidden="true">03</span><h3>Publish the event</h3><p>Ratchet saves the event before publishing it to <strong>Redpanda</strong> over Kafka.</p><small>Transactional outbox · Kafka</small></li>
-        <li><span class="flow-index" aria-hidden="true">04</span><h3>Read the metrics</h3><p><strong>Nexa</strong> reads the events, checks and deduplicates them, and records metrics for each time window.</p><small>Spark · Delta Lake · SQL</small></li>
+        <li>
+          <span class="flow-index" aria-hidden="true">01</span>
+          <div class="flow-stage"><h3>Cypher</h3><p class="flow-role">Sign-in</p><p>The browser calls Keystone. Keystone signs in with Cypher and receives a signed token.</p></div>
+          <div class="flow-handoff"><span>JWT</span></div>
+        </li>
+        <li>
+          <span class="flow-index" aria-hidden="true">02</span>
+          <div class="flow-stage"><h3>Ratchet</h3><p class="flow-role">Reservations</p><p>Keystone sends the JWT to Ratchet. Ratchet verifies it and applies the stock and ownership rules.</p></div>
+          <div class="flow-handoff"><span>Reservation event</span></div>
+        </li>
+        <li>
+          <span class="flow-index" aria-hidden="true">03</span>
+          <div class="flow-stage"><h3>Redpanda</h3><p class="flow-role">Event delivery</p><p>Ratchet saves the event in its transactional outbox, then publishes it to Redpanda over Kafka.</p></div>
+          <div class="flow-handoff"><span>Kafka events</span></div>
+        </li>
+        <li>
+          <span class="flow-index" aria-hidden="true">04</span>
+          <div class="flow-stage"><h3>Nexa</h3><p class="flow-role">Analytics</p><p>Nexa validates events, removes duplicates and uses Spark and Delta Lake to produce time-windowed metrics.</p></div>
+        </li>
       </ol>
+      <div class="flow-result">
+        <div><p>Recorded run</p><a href="trace.html#pipeline">See the reservation trace <span aria-hidden="true">→</span></a></div>
+        <dl>
+          <div><dt>Attempts</dt><dd>2</dd></div>
+          <div><dt>Rejections</dt><dd>1</dd></div>
+          <div><dt>Releases</dt><dd>1</dd></div>
+        </dl>
+      </div>
     </figure>
     <div class="project-links">
       <a class="action-link" href="https://github.com/apugliano-git/Keystone">Keystone source on GitHub <span aria-hidden="true">↗</span></a>
@@ -146,13 +169,12 @@
 
   <section class="portfolio-section contact-section" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Contact</h2>
-    <p><strong>Augusto Pugliano</strong> · City of Buenos Aires, Argentina</p>
-    <p>Get in touch to discuss the projects or explore a collaboration.</p>
-    <div class="project-links">
-      <a class="primary-action" href="mailto:apug2004@gmail.com">Send an email</a>
-      <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-      <a class="action-link" href="https://github.com/apugliano-git">View GitHub profile <span aria-hidden="true">↗</span></a>
-    </div>
+    <ul class="contact-links" role="list">
+      <li><a href="https://wa.me/5491167490961?text=Hi%20Augusto%2C%20I%20came%20across%20your%20Keystone%20portfolio%20and%20wanted%20to%20get%20in%20touch."><strong>WhatsApp</strong><span>+54 9 11 6749-0961</span></a></li>
+      <li><a href="https://www.linkedin.com/in/augusto-pugliano/"><strong>LinkedIn</strong><span>Augusto Pugliano</span></a></li>
+      <li><a href="https://github.com/apugliano-git"><strong>GitHub</strong><span>apugliano-git</span></a></li>
+      <li><a href="mailto:apug2004@gmail.com"><strong>Email</strong><span>apug2004@gmail.com</span></a></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap portfolio-footer"><span>Augusto Pugliano · Keystone</span><a href="index.html">Back to top</a></footer>
