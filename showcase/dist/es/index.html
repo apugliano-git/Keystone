@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="home-page">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,15 +38,14 @@
       <p class="byline">Estudiante avanzado de Ingeniería Informática · UADE</p>
       <h1 id="title">Augusto Pugliano</h1>
       <p class="lead">Me interesa cómo se usa la tecnología para resolver problemas de negocio. Además de cursar la carrera, desarrollo proyectos propios para entender cómo trabajan juntos el software, la infraestructura y los datos.</p>
+    </div>
+    <aside class="profile-note" aria-label="Ubicación y enlaces">
+      <p>Ciudad de Buenos Aires <small>Argentina</small></p>
       <div class="hero-actions">
         <a class="primary-action" href="#projects">Ver proyectos</a>
         <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="action-link" href="https://github.com/apugliano-git">GitHub <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-    <aside class="profile-note" aria-label="Ubicación y contacto">
-      <p>Buenos Aires, Argentina</p>
-      <a href="#contact">Contacto profesional</a>
     </aside>
   </section>
 
@@ -54,10 +53,10 @@
     <h2 id="about-title">Perfil e intereses</h2>
     <p class="section-lead">Estoy en cuarto año en UADE. Mi formación abarca software, datos, redes y sistemas, además de gestión de proyectos y evaluación financiera. También me formé en procesos empresariales y gestión de proyectos para consultoría SAP.</p>
     <dl class="interest-list">
-      <div><dt>Datos y análisis</dt><dd>Usar la información para entender cómo se comportan los sistemas y apoyar decisiones operativas.</dd></div>
-      <div><dt>Tecnología financiera</dt><dd>Explorar cómo el software y los datos se aplican a pagos, servicios financieros y procesos empresariales.</dd></div>
-      <div><dt>Infraestructura tecnológica</dt><dd>Entender las redes, los sistemas operativos y las plataformas detrás de una aplicación. Quiero profundizar en computación en la nube y DevOps.</dd></div>
-      <div><dt>Tecnología y negocios</dt><dd>Relacionar requerimientos y restricciones operativas con el costo, el riesgo y el valor de una solución.</dd></div>
+      <div><dt>Datos y análisis</dt><dd>Usar SQL y Python para convertir registros operativos en métricas y entender qué decisiones pueden apoyar.</dd></div>
+      <div><dt>Tecnología financiera</dt><dd>Cómo se integran los pagos en una operación, desde la confirmación de una transacción hasta su conciliación.</dd></div>
+      <div><dt>Infraestructura tecnológica</dt><dd>Quiero entender cómo se conectan los servicios y qué necesitan para desplegarse y funcionar juntos. Me interesan especialmente la nube y DevOps.</dd></div>
+      <div><dt>Tecnología y negocios</dt><dd>Traducir una necesidad de negocio en requisitos y evaluar soluciones según su costo, riesgo y valor esperado.</dd></div>
     </dl>
   </section>
 
@@ -75,7 +74,7 @@
           <p>Cypher firma los JWT con RS256, rota los tokens de renovación y usa Redis para limitar intentos. PostgreSQL guarda datos de identidad y sesión. Las pruebas documentadas cubren validación de tokens, renovación concurrente y recuperación. Es un proyecto de autenticación local con un contrato JWT/JWKS definido.</p>
           <a href="https://github.com/apugliano-git/Cypher-Auth-Service/blob/main/docs/security/identity-contract.md">Contrato de identidad y límites en GitHub (en inglés) <span aria-hidden="true">↗</span></a>
         </details>
-        <a class="action-link" href="https://github.com/apugliano-git/Cypher-Auth-Service">Código de Cypher en GitHub <span aria-hidden="true">↗</span></a>
+        <div class="project-links"><a class="action-link" href="https://github.com/apugliano-git/Cypher-Auth-Service">Código de Cypher en GitHub <span aria-hidden="true">↗</span></a></div>
       </article>
       <article id="ratchet">
         <h3>Ratchet</h3>
@@ -109,11 +108,11 @@
     <p class="section-lead">Keystone conecta los tres proyectos en un laboratorio local. Lo armé para seguir una reserva desde el inicio de sesión hasta la respuesta, los eventos que genera y las métricas que se calculan.</p>
     <figure class="architecture">
       <figcaption>Del inicio de sesión a las métricas de reservas</figcaption>
-      <ol class="system-flow">
-        <li><h3>Iniciar sesión</h3><p>El navegador envía una solicitud al servidor local de Keystone. Keystone se autentica con <strong>Cypher</strong> y recibe un token firmado (JWT).</p><small>PostgreSQL · Redis</small></li>
-        <li><h3>Solicitar una reserva</h3><p>Keystone envía el JWT con la solicitud a <strong>Ratchet</strong>. Ratchet lo verifica con las claves públicas de Cypher y comprueba el stock y la titularidad de la reserva.</p><small>PostgreSQL · Redis</small></li>
-        <li><h3>Publicar el evento</h3><p>Ratchet guarda el evento antes de publicarlo en <strong>Redpanda</strong> mediante el protocolo Kafka.</p><small>Outbox transaccional · Kafka</small></li>
-        <li><h3>Consultar las métricas</h3><p><strong>Nexa</strong> lee los eventos, los valida y deduplica, y guarda métricas por ventana temporal.</p><small>Spark · Delta Lake · SQL</small></li>
+      <ol class="system-flow" role="list">
+        <li><span class="flow-index" aria-hidden="true">01</span><h3>Iniciar sesión</h3><p>El navegador envía una solicitud al servidor local de Keystone. Keystone se autentica con <strong>Cypher</strong> y recibe un token firmado (JWT).</p><small>PostgreSQL · Redis</small></li>
+        <li><span class="flow-index" aria-hidden="true">02</span><h3>Solicitar una reserva</h3><p>Keystone envía el JWT con la solicitud a <strong>Ratchet</strong>. Ratchet lo verifica con las claves públicas de Cypher y comprueba el stock y la titularidad de la reserva.</p><small>PostgreSQL · Redis</small></li>
+        <li><span class="flow-index" aria-hidden="true">03</span><h3>Publicar el evento</h3><p>Ratchet guarda el evento antes de publicarlo en <strong>Redpanda</strong> mediante el protocolo Kafka.</p><small>Outbox transaccional · Kafka</small></li>
+        <li><span class="flow-index" aria-hidden="true">04</span><h3>Consultar las métricas</h3><p><strong>Nexa</strong> lee los eventos, los valida y deduplica, y guarda métricas por ventana temporal.</p><small>Spark · Delta Lake · SQL</small></li>
       </ol>
     </figure>
     <div class="project-links">
@@ -139,16 +138,16 @@
     <h2 id="capabilities-title">Capacidades demostradas</h2>
     <dl class="interest-list">
       <div><dt>Analizar restricciones</dt><dd>El caso de reservas distingue entre el stock disponible y el permiso para liberar una reserva.</dd></div>
-      <div><dt>Integrar sistemas</dt><dd>El laboratorio sigue una solicitud entre sistemas con responsabilidades de identidad, reservas y procesamiento de datos.</dd></div>
-      <div><dt>Comprobar la calidad de los datos</dt><dd>El caso de reenvío compara registros originales, eventos únicos y conteos de negocio.</dd></div>
-      <div><dt>Validar y documentar</dt><dd>La evidencia vincula las respuestas esperadas con los resultados observados, los offsets, las métricas guardadas y los límites de reproducción.</dd></div>
+      <div><dt>Integrar sistemas</dt><dd>Conecté identidad, reservas y analítica con una responsabilidad clara para cada servicio.</dd></div>
+      <div><dt>Comprobar la calidad de los datos</dt><dd>Verifiqué que reenviar un evento no cambiara el total de intentos y que Nexa conservara el registro inicial y el reenviado.</dd></div>
+      <div><dt>Validar y documentar</dt><dd>Registré los resultados esperados y observados, vinculé la evidencia y documenté qué hace falta para repetir la prueba.</dd></div>
     </dl>
   </section>
 
   <section class="portfolio-section contact-section" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Contacto</h2>
-    <p><strong>Augusto Pugliano</strong> · Buenos Aires, Argentina</p>
-    <p>Busco mi primera oportunidad profesional en tecnología para aplicar lo que aprendí, asumir responsabilidades y seguir formándome.</p>
+    <p><strong>Augusto Pugliano</strong> · Ciudad de Buenos Aires, Argentina</p>
+    <p>Si querés conversar sobre los proyectos o explorar una colaboración, podés escribirme.</p>
     <div class="project-links">
       <a class="primary-action" href="mailto:apug2004@gmail.com">Enviar un correo</a>
       <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">Contactar por LinkedIn <span aria-hidden="true">↗</span></a>

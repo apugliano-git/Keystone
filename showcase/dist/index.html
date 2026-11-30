@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home-page">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,15 +38,14 @@
       <p class="byline">Advanced Computer Engineering student · UADE</p>
       <h1 id="title">Augusto Pugliano</h1>
       <p class="lead">I’m interested in how technology solves business problems. Alongside my studies, I build personal projects to explore how software, infrastructure and data work together.</p>
+    </div>
+    <aside class="profile-note" aria-label="Location and links">
+      <p>City of Buenos Aires <small>Argentina</small></p>
       <div class="hero-actions">
         <a class="primary-action" href="#projects">Explore projects</a>
         <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="action-link" href="https://github.com/apugliano-git">GitHub <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-    <aside class="profile-note" aria-label="Location and contact">
-      <p>Buenos Aires, Argentina</p>
-      <a href="#contact">Professional contact</a>
     </aside>
   </section>
 
@@ -54,10 +53,10 @@
     <h2 id="about-title">Profile and interests</h2>
     <p class="section-lead">I’m in my fourth year at UADE. My coursework spans software, data, systems and networks, and includes project management and financial evaluation. I complemented it with training in business processes and project management for SAP consulting.</p>
     <dl class="interest-list">
-      <div><dt>Data &amp; analytics</dt><dd>Use data to understand how systems behave and support operational decisions.</dd></div>
-      <div><dt>Financial technology</dt><dd>Explore how software and data support payments, financial services and business processes.</dd></div>
-      <div><dt>IT infrastructure</dt><dd>Learn how networks, operating systems and cloud platforms support applications, with an interest in DevOps.</dd></div>
-      <div><dt>Technology &amp; business</dt><dd>Connect requirements and operational constraints with the cost, risk and value of a solution.</dd></div>
+      <div><dt>Data &amp; analytics</dt><dd>Using SQL and Python to turn operational records into metrics and understand which decisions they can support.</dd></div>
+      <div><dt>Financial technology</dt><dd>How payments fit into business operations, from confirming a transaction to reconciling its outcome.</dd></div>
+      <div><dt>IT infrastructure</dt><dd>I want to understand how services connect and what it takes to deploy and run them reliably. I’m especially interested in cloud infrastructure and DevOps.</dd></div>
+      <div><dt>Technology &amp; business</dt><dd>Turning a business need into requirements and weighing possible solutions against cost, risk and expected value.</dd></div>
     </dl>
   </section>
 
@@ -75,7 +74,7 @@
           <p>Cypher signs JWTs with RS256, rotates refresh tokens and uses Redis to limit attempts. PostgreSQL stores identity and session data. The documented tests cover token validation, concurrent refresh and recovery. This is a local authentication project with a defined JWT/JWKS contract.</p>
           <a href="https://github.com/apugliano-git/Cypher-Auth-Service/blob/main/docs/security/identity-contract.md">Identity contract and limits on GitHub <span aria-hidden="true">↗</span></a>
         </details>
-        <a class="action-link" href="https://github.com/apugliano-git/Cypher-Auth-Service">Cypher source on GitHub <span aria-hidden="true">↗</span></a>
+        <div class="project-links"><a class="action-link" href="https://github.com/apugliano-git/Cypher-Auth-Service">Cypher source on GitHub <span aria-hidden="true">↗</span></a></div>
       </article>
       <article id="ratchet">
         <h3>Ratchet</h3>
@@ -109,11 +108,11 @@
     <p class="section-lead">Keystone connects the three projects in a local lab. I built it to trace a reservation from sign-in through the response, the events it produces and the resulting metrics.</p>
     <figure class="architecture">
       <figcaption>From sign-in to reservation metrics</figcaption>
-      <ol class="system-flow">
-        <li><h3>Sign in</h3><p>The browser sends a request to the local Keystone server. Keystone signs in with <strong>Cypher</strong> and receives a signed token (JWT).</p><small>PostgreSQL · Redis</small></li>
-        <li><h3>Request a reservation</h3><p>Keystone sends the JWT with the request to <strong>Ratchet</strong>. Ratchet verifies it with Cypher’s public keys and checks stock and ownership.</p><small>PostgreSQL · Redis</small></li>
-        <li><h3>Publish the event</h3><p>Ratchet saves the event before publishing it to <strong>Redpanda</strong> over Kafka.</p><small>Transactional outbox · Kafka</small></li>
-        <li><h3>Read the metrics</h3><p><strong>Nexa</strong> reads the events, checks and deduplicates them, and records metrics for each time window.</p><small>Spark · Delta Lake · SQL</small></li>
+      <ol class="system-flow" role="list">
+        <li><span class="flow-index" aria-hidden="true">01</span><h3>Sign in</h3><p>The browser sends a request to the local Keystone server. Keystone signs in with <strong>Cypher</strong> and receives a signed token (JWT).</p><small>PostgreSQL · Redis</small></li>
+        <li><span class="flow-index" aria-hidden="true">02</span><h3>Request a reservation</h3><p>Keystone sends the JWT with the request to <strong>Ratchet</strong>. Ratchet verifies it with Cypher’s public keys and checks stock and ownership.</p><small>PostgreSQL · Redis</small></li>
+        <li><span class="flow-index" aria-hidden="true">03</span><h3>Publish the event</h3><p>Ratchet saves the event before publishing it to <strong>Redpanda</strong> over Kafka.</p><small>Transactional outbox · Kafka</small></li>
+        <li><span class="flow-index" aria-hidden="true">04</span><h3>Read the metrics</h3><p><strong>Nexa</strong> reads the events, checks and deduplicates them, and records metrics for each time window.</p><small>Spark · Delta Lake · SQL</small></li>
       </ol>
     </figure>
     <div class="project-links">
@@ -139,16 +138,16 @@
     <h2 id="capabilities-title">Skills in practice</h2>
     <dl class="interest-list">
       <div><dt>Analyze constraints</dt><dd>The reservation case separates available stock from permission to release a hold.</dd></div>
-      <div><dt>Integrate systems</dt><dd>The lab follows a request across distinct identity, reservation and data-processing responsibilities.</dd></div>
-      <div><dt>Check data quality</dt><dd>The redelivery case compares the raw records, unique events and business counts.</dd></div>
-      <div><dt>Validate and document</dt><dd>The evidence ties expected responses to observed outcomes, offsets, snapshots and reproduction limits.</dd></div>
+      <div><dt>Integrate systems</dt><dd>I connected identity, reservations and analytics with a clear responsibility for each service.</dd></div>
+      <div><dt>Check data quality</dt><dd>I verified that resending an event left the attempt count unchanged and that Nexa kept the original record and the replay.</dd></div>
+      <div><dt>Validate and document</dt><dd>I recorded the expected and observed results, linked the evidence and documented what’s needed to repeat the test.</dd></div>
     </dl>
   </section>
 
   <section class="portfolio-section contact-section" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Contact</h2>
-    <p><strong>Augusto Pugliano</strong> · Buenos Aires, Argentina</p>
-    <p>I’m looking for my first role in technology, where I can apply what I’ve studied, take on responsibility and keep learning.</p>
+    <p><strong>Augusto Pugliano</strong> · City of Buenos Aires, Argentina</p>
+    <p>Get in touch to discuss the projects or explore a collaboration.</p>
     <div class="project-links">
       <a class="primary-action" href="mailto:apug2004@gmail.com">Send an email</a>
       <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
