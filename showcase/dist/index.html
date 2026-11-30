@@ -16,6 +16,8 @@
 <meta property="og:title" content="Augusto Pugliano · Computer Engineering portfolio">
 <meta property="og:description" content="An advanced UADE student exploring how systems, data and infrastructure address business needs.">
 <meta property="og:image" content="https://keystone-porftfolio.pages.dev/keystone-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Keystone portfolio by Augusto Pugliano with Cypher, Ratchet and Nexa">
 <meta property="og:url" content="https://keystone-porftfolio.pages.dev/">
 <link rel="alternate" hreflang="x-default" href="https://keystone-porftfolio.pages.dev/">
@@ -35,7 +37,7 @@
     <div>
       <p class="byline">Advanced Computer Engineering student · UADE</p>
       <h1 id="title">Augusto Pugliano</h1>
-      <p class="lead">I want to understand how systems work and how technology can address business needs. Keystone presents the personal projects I use to explore data, infrastructure and system integration alongside my studies.</p>
+      <p class="lead">I’m interested in how technology solves business problems. Alongside my studies, I build personal projects to explore how software, infrastructure and data work together.</p>
       <div class="hero-actions">
         <a class="primary-action" href="#projects">Explore projects</a>
         <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -54,7 +56,7 @@
     <dl class="interest-list">
       <div><dt>Data &amp; analytics</dt><dd>Use data to understand how systems behave and support operational decisions.</dd></div>
       <div><dt>Financial technology</dt><dd>Explore how software and data support payments, financial services and business processes.</dd></div>
-      <div><dt>IT infrastructure</dt><dd>Understand the networks, operating systems and platforms behind an application. Cloud computing and DevOps are areas I want to deepen.</dd></div>
+      <div><dt>IT infrastructure</dt><dd>Learn how networks, operating systems and cloud platforms support applications, with an interest in DevOps.</dd></div>
       <div><dt>Technology &amp; business</dt><dd>Connect requirements and operational constraints with the cost, risk and value of a solution.</dd></div>
     </dl>
   </section>
@@ -66,8 +68,8 @@
       <article id="cypher">
         <h3>Cypher</h3>
         <p class="project-subtitle">Identity and access</p>
-        <p>Several services may need to identify the same user consistently. Cypher centralizes registration, sign-in and session renewal. It issues signed tokens that another service can verify using the published public key.</p>
-        <p class="tech-list">Java · Spring Boot and Security · PostgreSQL · Redis · JWT and JWKS · Docker</p>
+        <p>Cypher handles registration, sign-in and session renewal in one service. It issues signed tokens that other services can use to verify a user’s identity.</p>
+        <p class="tech-list">Java · Spring Boot · Spring Security · PostgreSQL · Redis · JWT and JWKS · Docker</p>
         <details>
           <summary>Decisions and verification</summary>
           <p>Cypher signs JWTs with RS256, rotates refresh tokens and uses Redis to limit attempts. PostgreSQL stores identity and session data. The documented tests cover token validation, concurrent refresh and recovery. This is a local authentication project with a defined JWT/JWKS contract.</p>
@@ -78,19 +80,19 @@
       <article id="ratchet">
         <h3>Ratchet</h3>
         <p class="project-subtitle">Reservations and transaction consistency</p>
-        <p>A reservation system must keep inventory correct when requests compete for limited stock. Ratchet creates, expires and releases temporary holds. It checks ownership and records events for later publication.</p>
+        <p>When two people want the last unit, only one can hold it at a time. Ratchet tracks temporary reservations, restores availability when they expire or are released, and checks who can release them.</p>
         <p class="tech-list">Java · Spring Boot · PostgreSQL · Redis · Kafka / Redpanda · Docker</p>
         <details>
           <summary>Decisions and verification</summary>
           <p>Optimistic locking and bounded retries protect stock updates. The transactional outbox saves the event alongside the state change before publishing it. The repository includes concurrency and integration tests and a Mercado Pago webhook prototype. The Keystone case uses reservations with synthetic data.</p>
           <a href="https://github.com/apugliano-git/Ratchet-Payments-Engine#start-here">Concurrency and outbox evidence on GitHub <span aria-hidden="true">↗</span></a>
         </details>
-        <div class="project-links"><a class="action-link" href="https://github.com/apugliano-git/Ratchet-Payments-Engine">Ratchet source on GitHub <span aria-hidden="true">↗</span></a><a href="trace.html">Explore the reservation trace</a></div>
+        <div class="project-links"><a class="action-link" href="https://github.com/apugliano-git/Ratchet-Payments-Engine">Ratchet source on GitHub <span aria-hidden="true">↗</span></a><a href="trace.html">Explore the reservation process</a></div>
       </article>
       <article id="nexa">
         <h3>Nexa</h3>
         <p class="project-subtitle">Data processing and analytics</p>
-        <p>Reservation events can help explain where requests are rejected. Nexa keeps raw records, validates and deduplicates events, and turns them into time-windowed metrics such as attempts and rejections for lack of availability.</p>
+        <p>Nexa counts reservation attempts and tracks how many fail for lack of stock. It keeps the original records, checks for invalid or duplicate events, and groups the results by time window.</p>
         <p class="tech-list">Python · Spark Structured Streaming · Kafka / Redpanda · Delta Lake · SQL · Docker</p>
         <details>
           <summary>Decisions and verification</summary>
@@ -103,14 +105,14 @@
   </section>
 
   <section class="portfolio-section" id="integration" aria-labelledby="integration-title">
-    <h2 id="integration-title">Keystone as an integration</h2>
-    <p class="section-lead">Keystone is the name of this portfolio and of the lab that connects the three projects. I integrated them to follow a reservation from sign-in to a committed metric and see what each system is responsible for.</p>
+    <h2 id="integration-title">System integration</h2>
+    <p class="section-lead">Keystone connects the three projects in a local lab. I built it to trace a reservation from sign-in through the response, the events it produces and the resulting metrics.</p>
     <figure class="architecture">
-      <figcaption>From user identity to an analytical window</figcaption>
+      <figcaption>From sign-in to reservation metrics</figcaption>
       <ol class="system-flow">
-        <li><h3>Sign in</h3><p>The browser sends the action to the local Keystone server. Keystone signs in with <strong>Cypher</strong> and receives a signed JWT.</p><small>PostgreSQL · Redis</small></li>
+        <li><h3>Sign in</h3><p>The browser sends a request to the local Keystone server. Keystone signs in with <strong>Cypher</strong> and receives a signed token (JWT).</p><small>PostgreSQL · Redis</small></li>
         <li><h3>Request a reservation</h3><p>Keystone sends the JWT with the request to <strong>Ratchet</strong>. Ratchet verifies it with Cypher’s public keys and checks stock and ownership.</p><small>PostgreSQL · Redis</small></li>
-        <li><h3>Publish the event</h3><p>Ratchet records the event in its outbox. Its publisher sends reservation events to <strong>Redpanda</strong> over Kafka.</p><small>Transactional outbox · Kafka</small></li>
+        <li><h3>Publish the event</h3><p>Ratchet saves the event before publishing it to <strong>Redpanda</strong> over Kafka.</p><small>Transactional outbox · Kafka</small></li>
         <li><h3>Read the metrics</h3><p><strong>Nexa</strong> reads the events, checks and deduplicates them, and records metrics for each time window.</p><small>Spark · Delta Lake · SQL</small></li>
       </ol>
     </figure>
@@ -121,8 +123,8 @@
   </section>
 
   <section class="portfolio-section" id="cases" aria-labelledby="cases-title">
-    <h2 id="cases-title">Explore a case</h2>
-    <p class="section-lead">Both walkthroughs use results recorded in the local lab with synthetic data. The web interactions let you inspect the evidence.</p>
+    <h2 id="cases-title">Case studies</h2>
+    <p class="section-lead">Both cases use results recorded in the local lab with synthetic data. You can inspect the requests, events and results in your browser.</p>
     <article class="case-row">
       <div><h3>The last unit</h3><p>See how Ratchet handles limited stock and enforces who can release a reservation. Then follow the resulting events into Nexa.</p></div>
       <a class="action-link" href="trace.html">Open the reservation case <span aria-hidden="true">→</span></a>
@@ -134,7 +136,7 @@
   </section>
 
   <section class="portfolio-section" id="capabilities" aria-labelledby="capabilities-title">
-    <h2 id="capabilities-title">What the work demonstrates</h2>
+    <h2 id="capabilities-title">Skills in practice</h2>
     <dl class="interest-list">
       <div><dt>Analyze constraints</dt><dd>The reservation case separates available stock from permission to release a hold.</dd></div>
       <div><dt>Integrate systems</dt><dd>The lab follows a request across distinct identity, reservation and data-processing responsibilities.</dd></div>
@@ -146,6 +148,7 @@
   <section class="portfolio-section contact-section" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Contact</h2>
     <p><strong>Augusto Pugliano</strong> · Buenos Aires, Argentina</p>
+    <p>I’m looking for my first role in technology, where I can apply what I’ve studied, take on responsibility and keep learning.</p>
     <div class="project-links">
       <a class="primary-action" href="mailto:apug2004@gmail.com">Send an email</a>
       <a class="action-link" href="https://www.linkedin.com/in/augusto-pugliano/">Connect on LinkedIn <span aria-hidden="true">↗</span></a>

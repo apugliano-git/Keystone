@@ -32,7 +32,7 @@
 <section class="case-intro" aria-labelledby="title">
   <p class="byline">Laboratorio local en vivo · Datos sintéticos</p>
   <h1 id="title">Probá la secuencia de reservas</h1>
-  <p class="lead">Elegí un usuario y enviá una solicitud. Cypher autentica al usuario y Ratchet decide el resultado.</p>
+  <p class="lead">Elegí un usuario y una acción. Cypher verifica su identidad. Ratchet comprueba si hay stock al reservar y si la reserva le pertenece al usuario al liberarla.</p>
   <p>Empezá con una unidad disponible. Reservá como A, intentá reservar y liberar como B y, por último, liberá como A. Los estados HTTP esperados son <code>200 → 409 → 403 → 200</code>.</p>
 </section>
 <section class="case" aria-labelledby="console-title">

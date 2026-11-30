@@ -32,7 +32,7 @@
 <section class="case-intro" aria-labelledby="title">
   <p class="byline">Live local lab · Synthetic data</p>
   <h1 id="title">Run the reservation check</h1>
-  <p class="lead">Choose a user and send a request. Cypher authenticates the user and Ratchet decides the outcome.</p>
+  <p class="lead">Choose a user and an action. Cypher verifies the user’s identity. Ratchet checks stock when the user reserves a unit and ownership when they release it.</p>
   <p>Start with one unit. Reserve as A, try reserving as B, try releasing as B, then release as A. Expect <code>200 → 409 → 403 → 200</code>.</p>
 </section>
 <section class="case" aria-labelledby="console-title">

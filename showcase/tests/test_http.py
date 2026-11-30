@@ -49,7 +49,7 @@ class HTTPTests(unittest.TestCase):
     def test_root_serves_portfolio_home(self):
         status, body = self.request("GET", "/")
         self.assertEqual(status, 200)
-        self.assertIn(b"Explore a case", body)
+        self.assertIn(b'<h2 id="cases-title">', body)
 
     def test_invalid_metrics_are_reported_as_error(self):
         self.lab.metrics.side_effect = TypeError("bad snapshot")

@@ -31,12 +31,12 @@
   <section class="case-intro" aria-labelledby="title">
     <p class="byline">Prueba de reenvío registrada · Datos sintéticos · 28 de noviembre de 2026 (UTC)</p>
     <h1 id="title">Un evento, contado una sola vez</h1>
-    <p class="lead">En otra ejecución de reservas, envié a Kafka un segundo registro con el mismo ID del evento de creación. Quería comprobar si el reenvío aumentaba el conteo de intentos en Nexa.</p>
+    <p class="lead">¿Un evento duplicado puede hacer que una reserva cuente como dos? En otra ejecución, reenvié a Kafka el evento de creación con el mismo ID y comprobé qué contó Nexa.</p>
     <p>Esperaba que Bronze guardara el registro extra, que Silver conservara un evento por ID y que Gold mantuviera el total de dos intentos.</p>
   </section>
   <section class="portfolio-section" aria-labelledby="stages-title">
     <h2 id="stages-title">Seguí el evento duplicado</h2>
-    <p>Abrí cada etapa para ver qué conservó del mismo recurso.</p>
+    <p>Abrí cada etapa para ver cómo los eventos registrados se convirtieron en métricas de reservas.</p>
     <div class="request-list">
       <details name="stages" open>
         <summary><span>Bronze · Registros originales</span><code>4</code></summary>

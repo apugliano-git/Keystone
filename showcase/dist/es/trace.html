@@ -32,7 +32,7 @@
   <section class="case-intro" aria-labelledby="title">
     <p class="byline">Ejecución local registrada · Datos sintéticos · 28 de noviembre de 2026 (UTC)</p>
     <h1 id="title">La última unidad</h1>
-    <p class="lead">Cuatro solicitudes consecutivas ponen a prueba qué pasa cuando dos usuarios quieren la única unidad disponible. Cypher autentica a cada usuario y Ratchet aplica las reglas de stock y de titularidad de la reserva.</p>
+    <p class="lead">Dos usuarios intentan reservar la última unidad. Esta secuencia de cuatro solicitudes muestra cómo Ratchet comprueba si hay stock y quién puede liberar la reserva.</p>
     <p>Una vez que A reserva la unidad, B no debería poder reservarla ni liberar la reserva de A. Cuando A la libera, debería volver a quedar una unidad disponible.</p>
   </section>
   <section class="portfolio-section" aria-labelledby="steps-title">
@@ -71,7 +71,7 @@
   </section>
   <section class="portfolio-section" id="pipeline" aria-labelledby="pipeline-title">
     <h2 id="pipeline-title">Buscá los eventos registrados</h2>
-    <p>Los tres eventos corresponden al mismo recurso y a la misma partición de Kafka. La búsqueda filtra esta ejecución en tu navegador.</p>
+    <p>Los tres eventos corresponden a la misma unidad y quedaron en la misma partición de Kafka. Usá el buscador para filtrar los eventos de esta grabación.</p>
     <div class="event-filter" hidden>
       <label for="event-query">Filtrá por tipo, offset o ID del evento</label>
       <input type="search" id="event-query" placeholder="Probá rejected u offset 3" aria-controls="events">

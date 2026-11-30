@@ -1,5 +1,7 @@
 # Keystone
 
+**[Open Augusto’s portfolio](https://keystone-porftfolio.pages.dev/)** · **[Ver el portfolio en español](https://keystone-porftfolio.pages.dev/es/)**
+
 Keystone follows one reservation from an authenticated HTTP request to a committed streaming metric. Two synthetic users compete for one unit. The system rejects a second reservation when capacity runs out, blocks a non-owner from releasing the hold, and counts the resulting events in an analytics window.
 
 I built the Python integration and the browser walkthrough that connect three of my projects. [Cypher](https://github.com/apugliano-git/Cypher-Auth-Service) issues the test users' JWTs. [Ratchet](https://github.com/apugliano-git/Ratchet-Payments-Engine) enforces capacity and ownership and publishes events. [Nexa](https://github.com/apugliano-git/Nexa-data-engineering-pipeline) validates and deduplicates those events with Spark Structured Streaming and writes Delta Lake metrics.
@@ -15,7 +17,7 @@ I built the Python integration and the browser walkthrough that connect three of
 | B tries to release A's hold | 403 | No reservation event |
 | A releases the hold | 200 | Hold released |
 
-In a redelivery test, Bronze stored **4 records**, Silver kept **3 unique events**, and Gold counted **2 reservation attempts**. The final candidate produced its committed result in **9 min 48 s** in a separate run. [Verification report](docs/sprints/portfolio-qa/report.md) · [GitHub Actions checks](https://github.com/apugliano-git/Keystone/actions/workflows/checks.yml)
+In a redelivery test, Bronze stored **4 records**, Silver kept **3 unique events**, and Gold counted **2 reservation attempts**. In a separate run, the lab first observed the matching committed metric after **9 min 48 s**. [Verification report](docs/sprints/portfolio-qa/report.md) · [GitHub Actions checks](https://github.com/apugliano-git/Keystone/actions/workflows/checks.yml)
 
 ## Read the code
 
@@ -30,7 +32,7 @@ The application and its tests live in `showcase/`. The static walkthrough lives 
 
 ## Run it
 
-[Current public portfolio](https://keystone-porftfolio.pages.dev/) · [Bilingual redesign and release notes](docs/sprints/professional-portfolio/release.md)
+[Bilingual release notes](docs/sprints/professional-portfolio/release.md)
 
 From a checkout, open `showcase/dist/index.html` in a browser to explore the recorded reservation trace and the duplicate-event case. The portfolio, cases and lab interface are available in English and Spanish. The full lab runs real engines with synthetic data. Reproducing the recorded integration requires the reviewed builds and a Ratchet migration that was local to the run. [Local lab guide](docs/local-live-demo.md)
 

@@ -32,7 +32,7 @@
   <section class="case-intro" aria-labelledby="title">
     <p class="byline">Recorded local run · Synthetic data · November 28, 2026 UTC</p>
     <h1 id="title">The last unit</h1>
-    <p class="lead">Four consecutive requests test what happens when two users want the only available unit. Cypher authenticates each user and Ratchet applies the stock and ownership rules.</p>
+    <p class="lead">Two users try to reserve the last available unit. This recorded sequence of four requests shows how Ratchet checks availability and who can release the reservation.</p>
     <p>Once A holds the unit, B should be unable to reserve it or release A’s hold. When A releases it, one unit should be available again.</p>
   </section>
   <section class="portfolio-section" aria-labelledby="steps-title">
@@ -71,7 +71,7 @@
   </section>
   <section class="portfolio-section" id="pipeline" aria-labelledby="pipeline-title">
     <h2 id="pipeline-title">Find the recorded events</h2>
-    <p>These three events share one resource and Kafka partition. The search filters this run in your browser.</p>
+    <p>All three events relate to the same item and appear in the same Kafka partition. Use the search to filter the recording.</p>
     <div class="event-filter" hidden>
       <label for="event-query">Filter by type, offset or event ID</label>
       <input type="search" id="event-query" placeholder="Try rejected or offset 3" aria-controls="events">

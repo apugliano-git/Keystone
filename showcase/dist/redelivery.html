@@ -31,12 +31,12 @@
   <section class="case-intro" aria-labelledby="title">
     <p class="byline">Recorded redelivery test · Synthetic data · November 28, 2026 UTC</p>
     <h1 id="title">One event, counted once</h1>
-    <p class="lead">In a separate reservation run, I sent a second Kafka record with the same hold-creation event ID to check whether Nexa would inflate the reservation metrics.</p>
+    <p class="lead">Could sending the same event twice make one reservation look like two? In a separate run, I resent the creation event to Kafka with the same ID and checked what Nexa counted.</p>
     <p>I expected Bronze to retain the extra record, Silver to keep one event per ID and Gold to keep the attempt count at two.</p>
   </section>
   <section class="portfolio-section" aria-labelledby="stages-title">
     <h2 id="stages-title">Follow the duplicate</h2>
-    <p>Open each stage to see what it retained from the same resource.</p>
+    <p>Open each stage to see how the recorded events became reservation metrics.</p>
     <div class="request-list">
       <details name="stages" open>
         <summary><span>Bronze · Raw records</span><code>4</code></summary>
