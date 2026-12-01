@@ -46,3 +46,9 @@ eac182565ec07fcd423e3716e21fe7c36611c5c294dff90a6c69508b96ff3474  showcase/dist/
 64311abad231d3d1970001b9d02060823175142f98d6da3e69181bc462ebbac5  showcase/dist/es/live.html
 9971117d2e72ae6f5bfc4cd07f8578c58d1f2036f95dfb6af39e075e078d8857  showcase/dist/style.css
 ```
+
+## External links follow-up
+
+Base revision `d2f8fc5d4865e76cf23ede60e3537e590f85db05`. The 44 links to GitHub, LinkedIn and WhatsApp open a new browsing context with `rel="noopener"` and a localized accessible description. Section links, case navigation, language switching and email links retain their existing behavior. The new-tab description follows [W3C technique G201](https://www.w3.org/WAI/WCAG22/Techniques/general/G201).
+
+An independent localized audit requested GPT-6 Luna at medium effort and checked all eight pages and their link destinations. The commit scope consists of the eight localized HTML documents for the homepage, reservation trace, duplicate-event case and lab, plus this note.
