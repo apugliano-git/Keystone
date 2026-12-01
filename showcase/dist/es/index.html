@@ -38,6 +38,7 @@
       <p class="byline">Estudiante avanzado de Ingeniería Informática · UADE</p>
       <h1 id="title">Augusto Pugliano</h1>
       <p class="lead">Me interesa cómo se usa la tecnología para resolver problemas de negocio. Además de cursar la carrera, desarrollo proyectos propios para entender cómo trabajan juntos el software, la infraestructura y los datos.</p>
+      <a class="mobile-profile-link" href="#about">Perfil e intereses <span aria-hidden="true">↓</span></a>
     </div>
     <aside class="profile-note" aria-label="Ubicación y enlaces">
       <p>Ciudad de Buenos Aires <small>Argentina</small></p>
@@ -52,9 +53,10 @@
   <section class="portfolio-section" id="about" aria-labelledby="about-title">
     <h2 id="about-title">Perfil e intereses</h2>
     <p class="section-lead">Estoy en cuarto año en UADE. Mi formación abarca software, datos, redes y sistemas, además de gestión de proyectos y evaluación financiera. También me formé en procesos empresariales y gestión de proyectos para consultoría SAP.</p>
+    <p class="section-lead">Estimo graduarme en junio de 2028. Busco mi primera experiencia profesional en tecnología, donde pueda aplicar mi formación, asumir responsabilidades y seguir aprendiendo.</p>
     <dl class="interest-list">
       <div><dt>Datos y análisis</dt><dd>Usar SQL y Python para convertir registros operativos en métricas y entender qué decisiones pueden apoyar.</dd></div>
-      <div><dt>Tecnología financiera</dt><dd>Cómo se integran los pagos en una operación, desde la confirmación de una transacción hasta su conciliación.</dd></div>
+      <div><dt>Tecnología financiera</dt><dd>Cómo la tecnología amplía el acceso a servicios financieros, facilita la banca digital y ayuda a tomar decisiones de riesgo. También me interesa cómo se integran los pagos y la conciliación en esas operaciones.</dd></div>
       <div><dt>Infraestructura tecnológica</dt><dd>Quiero entender cómo se conectan los servicios y qué necesitan para desplegarse y funcionar juntos. Me interesan especialmente la nube y DevOps.</dd></div>
       <div><dt>Tecnología y negocios</dt><dd>Traducir una necesidad de negocio en requisitos y evaluar soluciones según su costo, riesgo y valor esperado.</dd></div>
     </dl>
@@ -67,19 +69,19 @@
       <article id="cypher">
         <h3>Cypher</h3>
         <p class="project-subtitle">Identidad y acceso</p>
-        <p>Cypher reúne en un solo servicio el registro, el inicio de sesión y la renovación de sesiones. Emite tokens firmados para que otros servicios puedan verificar la identidad de cada usuario.</p>
+        <p>Cypher centraliza el registro, el inicio de sesión y la renovación de sesiones. Sus tokens firmados permiten que distintos servicios de una misma aplicación verifiquen la identidad de cada usuario con un solo acceso.</p>
         <p class="tech-list">Java · Spring Boot · Spring Security · PostgreSQL · Redis · JWT y JWKS · Docker</p>
         <details>
           <summary>Decisiones y verificación</summary>
           <p>Cypher firma los JWT con RS256, rota los tokens de renovación y usa Redis para limitar intentos. PostgreSQL guarda datos de identidad y sesión. Las pruebas documentadas cubren validación de tokens, renovación concurrente y recuperación. Es un proyecto de autenticación local con un contrato JWT/JWKS definido.</p>
           <a href="https://github.com/apugliano-git/Cypher-Auth-Service/blob/main/docs/security/identity-contract.md">Contrato de identidad y límites en GitHub (en inglés) <span aria-hidden="true">↗</span></a>
         </details>
-        <div class="project-links"><a class="action-link" href="https://github.com/apugliano-git/Cypher-Auth-Service">Código de Cypher en GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="project-links"><a class="action-link" href="https://github.com/apugliano-git/Cypher-Auth-Service">Código de Cypher en GitHub <span aria-hidden="true">↗</span></a><a href="trace.html#identity">Ver Cypher en el caso de reservas</a></div>
       </article>
       <article id="ratchet">
         <h3>Ratchet</h3>
         <p class="project-subtitle">Reservas y consistencia de las operaciones</p>
-        <p>Si dos personas quieren la última unidad, solo una puede tenerla reservada a la vez. Ratchet gestiona las reservas temporales, repone el stock cuando vencen o se liberan y verifica quién puede liberarlas.</p>
+        <p>Ratchet evita que dos personas reserven la última unidad al mismo tiempo. Gestiona reservas temporales y repone el stock cuando vencen o se liberan. Es el mismo problema que aparece al vender entradas o gestionar un inventario online.</p>
         <p class="tech-list">Java · Spring Boot · PostgreSQL · Redis · Kafka / Redpanda · Docker</p>
         <details>
           <summary>Decisiones y verificación</summary>
@@ -91,7 +93,7 @@
       <article id="nexa">
         <h3>Nexa</h3>
         <p class="project-subtitle">Procesamiento y análisis de datos</p>
-        <p>Nexa muestra cuántas veces se intentó reservar un producto y cuántos intentos se rechazaron por falta de stock. Conserva los registros originales, detecta eventos inválidos o duplicados y agrupa los resultados por período.</p>
+        <p>Nexa conserva los eventos originales, detecta duplicados y cuenta intentos y rechazos por período. Estas métricas pueden ayudar a un equipo de operaciones a detectar cuándo el stock queda corto frente a la demanda.</p>
         <p class="tech-list">Python · Spark Structured Streaming · Kafka / Redpanda · Delta Lake · SQL · Docker</p>
         <details>
           <summary>Decisiones y verificación</summary>
@@ -105,28 +107,28 @@
 
   <section class="portfolio-section" id="integration" aria-labelledby="integration-title">
     <h2 id="integration-title">Integración de sistemas</h2>
-    <p class="section-lead">Keystone conecta los tres proyectos en un laboratorio local. Lo armé para seguir una reserva desde el inicio de sesión hasta la respuesta, los eventos que genera y las métricas que se calculan.</p>
+    <p class="section-lead">Keystone conecta mis tres proyectos en un laboratorio local para seguir una reserva desde el inicio de sesión hasta su resultado y sus métricas. Redpanda es el bróker compatible con Kafka que lleva los eventos de Ratchet a Nexa.</p>
     <figure class="architecture">
       <figcaption>Del inicio de sesión a las métricas de reservas</figcaption>
       <ol class="system-flow" role="list">
         <li>
           <span class="flow-index" aria-hidden="true">01</span>
-          <div class="flow-stage"><h3>Cypher</h3><p class="flow-role">Inicio de sesión</p><p>El navegador llama a Keystone. Keystone se autentica con Cypher y recibe un token firmado.</p></div>
+          <div class="flow-stage"><h3>Cypher</h3><p class="flow-role">Identificar al usuario</p><p>Keystone inicia sesión con Cypher y obtiene un token firmado. Ratchet puede verificar quién hace la solicitud.</p></div>
           <div class="flow-handoff"><span>JWT</span></div>
         </li>
         <li>
           <span class="flow-index" aria-hidden="true">02</span>
-          <div class="flow-stage"><h3>Ratchet</h3><p class="flow-role">Reservas</p><p>Keystone envía el JWT a Ratchet. Ratchet lo verifica y aplica las reglas de stock y titularidad.</p></div>
+          <div class="flow-stage"><h3>Ratchet</h3><p class="flow-role">Proteger la disponibilidad</p><p>Ratchet verifica el token y aplica las reglas de stock y titularidad para evitar reservas de más y liberaciones sin permiso.</p></div>
           <div class="flow-handoff"><span>Evento de reserva</span></div>
         </li>
         <li>
           <span class="flow-index" aria-hidden="true">03</span>
-          <div class="flow-stage"><h3>Redpanda</h3><p class="flow-role">Entrega de eventos</p><p>Ratchet guarda el evento en su outbox transaccional y después lo publica en Redpanda a través de Kafka.</p></div>
+          <div class="flow-stage"><h3>Redpanda</h3><p class="flow-role">Bróker compatible con Kafka</p><p>Ratchet guarda cada evento en su outbox y lo publica en el bróker. Nexa puede leerlo por separado de la solicitud de reserva.</p></div>
           <div class="flow-handoff"><span>Eventos de Kafka</span></div>
         </li>
         <li>
           <span class="flow-index" aria-hidden="true">04</span>
-          <div class="flow-stage"><h3>Nexa</h3><p class="flow-role">Analítica</p><p>Nexa valida los eventos, elimina duplicados y usa Spark y Delta Lake para generar métricas por período.</p></div>
+          <div class="flow-stage"><h3>Nexa</h3><p class="flow-role">Medir la demanda</p><p>Nexa valida y deduplica eventos con Spark y Delta Lake para ver cuántos intentos hubo y cuántos se rechazaron por falta de stock.</p></div>
         </li>
       </ol>
       <div class="flow-result">
@@ -140,7 +142,7 @@
     </figure>
     <div class="project-links">
       <a class="action-link" href="https://github.com/apugliano-git/Keystone">Código de Keystone en GitHub <span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Requisitos del laboratorio local (en inglés) <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Guía para ejecutar el laboratorio en local (en inglés) <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 

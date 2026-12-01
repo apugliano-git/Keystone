@@ -37,17 +37,17 @@
   <section class="portfolio-section" aria-labelledby="stages-title">
     <h2 id="stages-title">Follow the duplicate</h2>
     <p>Open each stage to see how the recorded events became reservation metrics.</p>
-    <div class="request-list">
+    <div class="request-list data-stages">
       <details name="stages" open>
-        <summary><span>Bronze · Raw records</span><code>4</code></summary>
+        <summary><span>Bronze <small>Raw records</small></span><code>4</code></summary>
         <div class="request-result"><p>Bronze retained all four Kafka records for traceability, including the redelivered copy.</p></div>
       </details>
       <details name="stages">
-        <summary><span>Silver · Unique events</span><code>3</code></summary>
+        <summary><span>Silver <small>Unique events</small></span><code>3</code></summary>
         <div class="request-result"><p>Nexa kept one event per event ID. Silver retained a hold creation, a capacity rejection and a release.</p></div>
       </details>
       <details name="stages">
-        <summary><span>Gold · Reservation attempts</span><code>2</code></summary>
+        <summary><span>Gold <small>Reservation attempts</small></span><code>2</code></summary>
         <div class="request-result"><p>Gold version 31 counted one creation and one rejection as two attempts. It counted the release separately.</p></div>
       </details>
     </div>
@@ -55,6 +55,14 @@
       <h3>What the counts show</h3>
       <p>Four broker records became three unique events in Silver. Gold used those unique events to calculate the business metric, which defines an attempt as a hold creation or a capacity rejection.</p>
     </div>
+  </section>
+  <section class="portfolio-section" id="rejection-rate" aria-labelledby="rate-title">
+    <h2 id="rate-title">Impact on the rejection rate</h2>
+    <div class="rate-comparison">
+      <div><h3>Observed in Gold</h3><strong>50%</strong><p>1 rejection out of 2 attempts</p></div>
+      <div><h3>Hypothetical with the duplicate</h3><strong>33.3%</strong><p>1 rejection out of 3 attempts</p></div>
+    </div>
+    <p>In the hypothetical calculation, the resent creation event adds an attempt. That makes a shortage look less frequent even though the same number of requests were rejected.</p>
   </section>
   <section class="portfolio-section" id="evidence" aria-labelledby="evidence-title">
     <h2 id="evidence-title">Verify the result</h2>
@@ -65,6 +73,15 @@
     </ul>
   </section>
 </main>
-<footer class="wrap portfolio-footer"><a href="index.html#cases">All cases</a><a href="trace.html">Reservation case <span aria-hidden="true">→</span></a><a href="live.html">Local lab</a></footer>
+<footer class="wrap portfolio-footer">
+  <nav class="footer-links" aria-label="Portfolio navigation">
+    <a href="index.html#about">Profile</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#cases">All cases</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="trace.html">Reservation case</a>
+    <a href="https://github.com/apugliano-git/Keystone/blob/main/docs/local-live-demo.md">Local lab setup guide</a>
+  </nav>
+</footer>
 </body>
 </html>

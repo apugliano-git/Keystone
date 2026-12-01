@@ -8,6 +8,8 @@ I built the Python integration and the browser walkthrough that connect three of
 
 ## See the result
 
+The public portfolio presents the recorded cases as interactive walkthroughs. Start with [the reservation case](https://keystone-porftfolio.pages.dev/trace) or [el caso de reservas en español](https://keystone-porftfolio.pages.dev/es/trace).
+
 [Watch the nine-second recording](showcase/dist/reservation-demo.webm) or follow the [HTTP responses and timing](docs/sprints/portfolio-qa/evidence/candidate-timing.json) and [event IDs, Kafka offsets, and committed window](docs/sprints/portfolio-qa/evidence/candidate-gold.json).
 
 | Operation | Ratchet response | Event |
@@ -34,7 +36,7 @@ The application and its tests live in `showcase/`. The static walkthrough lives 
 
 [Bilingual release notes](docs/sprints/professional-portfolio/release.md)
 
-From a checkout, open `showcase/dist/index.html` in a browser to explore the recorded reservation trace and the duplicate-event case. The portfolio, cases and lab interface are available in English and Spanish. The full lab runs real engines with synthetic data. Reproducing the recorded integration requires the reviewed builds and a Ratchet migration that was local to the run. [Local lab guide](docs/local-live-demo.md)
+From a checkout, open `showcase/dist/index.html` in a browser to explore the recorded reservation trace and the duplicate-event case. To send new requests, start the lab server on your computer. The full lab runs real engines with synthetic data. Reproducing the recorded integration requires the reviewed builds and a Ratchet migration that was local to the run. [Local lab guide](docs/local-live-demo.md)
 
 Run the tests from the repository root with Python 3.12 and Node.js 22. The HTTP tests bind to loopback.
 
