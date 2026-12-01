@@ -435,8 +435,33 @@ button:disabled { opacity: .65; cursor: not-allowed; }
   max-width: 44rem;
 }
 
-@media (max-width: 460px) {
-  .home-header > .portfolio-brand { flex-basis: 100%; }
+@media (max-width: 739px) {
+  .home-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-header .portfolio-brand { justify-self: start; }
+
+  .home-header nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-header nav a[href="#about"] { display: none; }
+
+  .home-header nav a:not(.language-link) {
+    justify-content: center;
+    padding-inline: .25rem;
+    text-align: center;
+  }
+
+  .home-header .language-link {
+    position: absolute;
+    inset-block-start: .6rem;
+    inset-inline-end: 0;
+  }
 }
 
 @media (min-width: 740px) {
